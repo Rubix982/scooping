@@ -99,3 +99,46 @@ Closes with: "Of N candidates, K meet all four slots of claim C vN."
 7. What the work would add, and the obvious objection (baselines the work must beat).
 8. Scoop risk — who is one step away, who is calling for it, how fast the area moves.
 9. How far the search went, and what it did not reach.
+
+## Second-read prompt (a fresh agent, for any "same")
+
+```text
+You are doing an independent second read of one paper for a scoop check. Judge it from the
+paper's text. Another reader has already judged it, and you must not see that judgment: do
+not open any file in ~/code/scooping/checks/<slug>/ except the one you write, and do not
+run `scope seen`, `scope status`, `scope report` or `scope verdict`.
+
+Read the paper only through: ~/code/scooping/bin/scope grep <id> --terms "<regex>" --max 25
+(add --file <pdf> for a saved PDF). Run as many greps as you need.
+
+The claim: <claim sentence>. A paper matches only if ONE experiment matches all four slots,
+each backed by a sentence copied from the paper:
+- S1 …  Does not match: …
+- S2 …  Does not match: …
+- S3 …  Does not match: …
+- S4 …  Does not match: …
+Design quality does not affect the verdict. Be adversarial: look for any reason a slot is
+NOT met; say "unclear" rather than guess.
+
+Write to ~/code/scooping/checks/<slug>/recall/second-read-<id>.md: per slot yes/no/unclear,
+quotes with section headings, a reason; then the verdict (same/overlaps/different) and the
+experiment. Reply with the verdict line and the four slot calls only.
+```
+
+## Reuse ledger (in the research project, not the check folder)
+
+```markdown
+# Reuse ledger
+
+## Reverse map: from each piece of the plan to what already exists
+| Piece of the plan | Already done or partly done by | Reuse or cite | What is left for us |
+
+## Claims we gave up, and where they now live
+| Claim (version) | Settled by | What that gives us |
+
+## Papers and what each one leaves us
+| Paper | What it settled (cite) | What we can reuse | License | Trace (check slug, version, verdict) |
+```
+
+License: `gh api repos/<owner>/<repo> --jq .license.spdx_id`; `null` means no license file.
+

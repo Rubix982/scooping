@@ -12,7 +12,7 @@ import sys
 import time
 
 from . import db, sources
-from .text import grep_sections, key_sentences
+from .text import grep_refs, grep_sections, key_sentences
 
 DEFAULT_TERMS = (r'plant|inject|ground[- ]truth|known|label|probe|activation|hidden|attention|patching|'
                  r'gradient|locali|which step|accuracy|AUROC|Hit@|score')
@@ -187,6 +187,12 @@ def cmd_grep(a):
     text = open(path, errors='replace').read()
     if 'pdf' in how:  # PDF text wraps mid-sentence: undo hyphenation and join lines within a paragraph
         text = re.sub(r'(?<!\n)\n(?!\n)', ' ', re.sub(r'-\n(?=[a-z])', '', text))
+    if a.refs:
+        refs = grep_refs(text, a.terms, a.max)
+        print(f'{pid} {ver}: {len(refs)} matching reference entries ({how}); terms /{a.terms}/')
+        for e in refs:
+            print(f'  {e[:a.width]}')
+        return
     hits = grep_sections(text, a.terms, a.max)
     print(f'{pid} {ver}: {len(hits)} matching sentences ({how}); terms /{a.terms}/')
     for h, s in hits:
@@ -388,6 +394,7 @@ def main(argv=None):
     g.add_argument('--width', type=int, default=300); g.add_argument('--file', help='local text or PDF file instead of fetching (e.g. a PDF saved from OpenReview)')
     g.add_argument('--paper-version', help="read a specific arXiv version, e.g. v1 (or write the id as 2512.04144v1); default: latest")
     g.add_argument('--refresh', action='store_true', help='refetch even if cached (a newer version may exist)')
+    g.add_argument('--refs', action='store_true', help='search the reference list instead of the body, e.g. --terms "\\[7\\]" to find what a cited claim points to')
     g.set_defaults(f=cmd_grep)
 
     v = sub.add_parser('verdict', help='record a verdict for one paper under one claim version')

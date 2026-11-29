@@ -1,6 +1,6 @@
 # Project: scooping
 
-_Last updated: 2026-11-28_
+_Last updated: 2026-11-29_
 
 ## Objective
 
@@ -8,7 +8,7 @@ Decide whether a research direction has already been done, with evidence someone
 
 ## Current Phase
 
-Done for now, with two directions checked and two backtests passed. The agent-interpretability direction (claim v3) stands at 0 of 66 candidates, and edit-slice's out-degree direction at 0 of 13. Next: run the scoop-check skill on the next idea.
+In use, with three directions checked and two backtests passed. The agent-interpretability direction (claim v3) stands at 0 of 66 candidates, edit-slice's out-degree direction at 0 of 13, and the destructive-action direction's restated claim at 0 of 47 on a quick check. Next: run the scoop-check skill on the next idea.
 
 ## Open threads
 
@@ -25,6 +25,7 @@ Every other thread is answered; see `threads.md`.
 - First check, agent decisions against planted ground truth: claims v1 to v3, and `positioning.md` for the advisors.
 - Backtests on two of my own misread cases: KnowledgeSmith (T-008) and RippleBench (T-012).
 - Full coverage of edit-slice's out-degree direction (T-011).
+- Quick check of a probe that flags harmful agent actions (`checks/destructive-action-probe/`): v1 taken by two papers, v2 open at 0 of 47. Lessons folded into the skill: auditing a handed-over map, following a synthesis to the paper that ran the experiment (`scope grep --refs`), fresh second readers, and a reuse ledger for every narrowing.
 
 ## Next action
 

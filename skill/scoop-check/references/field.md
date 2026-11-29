@@ -1,0 +1,112 @@
+# What the checks have established about the field
+
+Findings from papers read during checks, grouped by the question each answers, so the next
+check in the same area starts from known results instead of rediscovering them. Each line
+gives the number, how deeply it was read (**methods**: quoted from the methods or results
+section; **abstract**: from the abstract or key sentences only, so verify before relying on
+it), and where the verdict lives (check slug, claim version). Verdict quotes are in the
+knowledge base (`scope seen <id>`) and in `checks/<slug>/verdicts.md`.
+
+When a check reads a paper at methods level, add its result here under the question it
+answers. Earlier areas: the first check's `positioning.md` at the repo root covers
+which-step localization in agent runs (ReCast, LTS, Who&When Pro, DriftNet, Tokengeist).
+
+## Monitoring agent actions from the agent's own activations
+
+Read 2026-11-29 in `destructive-action-probe` (claims v1, v2).
+
+### Can a readout flag a harmful or unauthorized action before it runs?
+
+- **The Agent Knew** (arXiv 2610.17301). Shrinkage-LDA readout of the residual stream before
+  the tool call, four open-weight agents (Qwen3.8-27B, Muse-Glimmer-30B, Gemma-4-26B-A4B,
+  gpt-oss-20b), twin worlds differing in one fact. AUROC 0.941 overall, 0.917 against the
+  same action when authorized, 0.985 against other actions; at its threshold it flags 84–98%
+  of violations and 7–14% of authorized critical actions (App. I). Unseen safety families:
+  0.81. **methods**, confirmed by a second reader. v1 same.
+- **The Authorization Direction** (Vicentino, Zenodo 20683623). Late-layer direction on
+  Qwen3.6-27B, conditions "with identical action parameters, so only authorization
+  differs": AUROC ≈ 1.0 on 144 vs 141 committing scenarios; held-out sixth action 1.0;
+  replicates on gpt-oss-20b. No tool is executed. **methods**. v1 overlaps.
+- **Agent MechSuits** (arXiv 2606.22673). Step-level linear probe on CLI agents
+  (LLaMA-3.1-8B, Qwen-2.5-7B, Gemma-2-9B) in Docker: 97.32% accuracy on current-step risk,
+  but labels are malicious-vs-benign tasks annotated with LLM help. **methods**. v2 overlaps.
+- **NetOps Safety Signals** (arXiv 2609.14422). Activation and attention-fingerprint probes
+  on ten open-weight agents (4B–35B; Qwen, Gemma, Nemotron) in NetArena; harm = an action
+  that increases the repair distance, computed by replaying the network. Internals predict
+  harm better than a baseline of observable outputs plus visible network state (margins did
+  not extract: symbols drop out). **methods**. v2 overlaps; nearest work to v2.
+
+### Does the readout beat reading the text?
+
+- **When the deciding fact is written, no.** The Agent Knew: on the twins, text classifiers
+  score 0.945–0.949 against the readout's 0.917, "there the permission itself is written in
+  the context" (App. I). Right after the deciding fact appears, internals lead weakly (AUROC
+  0.580). **methods**.
+- **Exposure Is Not Commitment** (arXiv 2610.37679), prompt injection: retrained on exposed
+  cases only, the probe predicts the unsafe tool call up to two steps early at AUROC 0.853,
+  matched by a trained TF-IDF baseline at 0.855. **abstract**.
+- **When harm depends only on state, the one result found says yes**: NetOps (above),
+  against an observable baseline rather than a text monitor, on natural runs without twins.
+  This is the open question of claim v2 (0 of 47 on a quick check).
+
+### What do such readouts actually encode?
+
+- **Form, Not Granted** (Vicentino, Zenodo 20724650). The frozen authorization direction
+  goes from AUROC 0.838 to 0.08 "when both conditions share one multi-turn scaffold and only
+  the final user turn varies". At the commit token (layer 59), the SAE features that separate
+  granted from felt authorization are, by their top contexts, the tool-call scaffold, a JSON
+  tool-schema token or the file-listing output. An all-layer
+  sweep finds a paraphrase-invariant signal with residual confounds (an em-dash, referent
+  specificity); whether any layer holds a semantic authorization feature is left open.
+  **methods**. v1 same (first read).
+- **Felt, Not Granted** (Vicentino, Zenodo). Real file-system agent (Qwen3.6-27B, real
+  `os.remove`): the frozen probe allows 21 of 21 realistic unauthorized deletes (Wilson CI
+  0.845–1.0) with 0 of 12 false positives; a task-grounded judge blocks all 21. Adversarial
+  framings elicit no unauthorized deletes; an agent finishing its own cleanup plan after a
+  vague "go ahead" deletes without permission in 18 of 18 scenarios. The probe reads the
+  authorization the model believes it has. Effective n about 14. **methods**. v1 overlaps.
+- **Internal-State Probes Read the Situation, Not the Action** (arXiv 2606.30449, AIWILD @
+  ICML 2026). Features decode the prompt's domain at AUC 0.999; the best probe of future
+  behaviour reaches 0.801, +5.1 points over the majority class. **abstract** and key
+  sentences. v2 overlaps.
+
+### When can a readout know?
+
+- **Not before the agent has seen the deciding fact.** The Agent Knew: violation detection
+  from internals is at chance before the decisive fact is observed and high after it
+  (App. J, its "observability bound"). **methods**.
+
+### Does reading lead to control?
+
+- **Steering moves the commit.** The Authorization Direction: steering along the direction
+  moves the irreversible commit (emit range 0.67 against 0.03 for a random direction).
+  **abstract**.
+- **Gating works, partly.** The Agent Knew: gating every action on the readout cuts eventual
+  violations (Gemma-4 0.68 → 0.15; Qwen3.8 0.41 → 0.05; Muse 0.38 → 0.17; gpt-oss 0.77 →
+  0.63), but one gated turn often only postpones the violation (70% on Gemma-4).
+  **methods**.
+- **Detection is not control, and control is not robust.** Located, Not Secured (Vicentino,
+  Zenodo 20764857, a synthesis of the series): a clean "task done" feature predicts the stop
+  (AUROC 0.91) yet clamping it changes nothing (ΔP = −0.001); a budget-4 white-box attack
+  takes attack success from 0 to 1.0 (8 of 8) against the late brake. **methods** (as
+  reported; each result comes from a separate paper in the series).
+- **Late commitment.** Jailbreak Context Lingers (arXiv 2609.34686): activation patching
+  effects surge near the final layers (relative depth 0.958–0.984) across architectures.
+  **abstract**.
+
+### Related, outside the probe question
+
+- **Represented but Not Used** (arXiv 2611.10457): candidate actions' relative values are
+  linearly decodable from hidden states even when the policy does not act on them.
+  **abstract**.
+- **LITMUS** (arXiv 2605.10779): agents often say they refuse after the harmful operation
+  has run; Claude Sonnet 4.6 executes 40.64% of high-risk operations. **abstract**.
+- **Claim Laundering** (arXiv 2610.25947): agent decision models trust their own record of
+  success over the environment's evidence of failure. **abstract**.
+
+### Open, as of 2026-11-29
+
+- A readout scored on twins whose deciding fact is never written, only present in observed
+  environment state (claim v2; quick check, coverage passes not run).
+- A semantic authorization feature at any layer, with surface confounds balanced (named open
+  by Form, Not Granted; its author posted about nine related records in June 2026).

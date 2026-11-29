@@ -21,3 +21,24 @@ loaded after the fact; the original searches ran before the CLI existed).
   recorded decisions, and a statement that says what it rests on.
 - What was costly: subagent recall (~300k tokens each), reading too much of each paper.
   Grep methods sections for the slot terms first; read only what a verdict needs.
+
+## Second: a probe that flags harmful agent actions before they run (2026-11-29)
+
+Files: `~/code/scooping/checks/destructive-action-probe/`. Quick check, about an hour.
+
+- **Start:** a handoff from a chat session with a map marking four questions open. `scope
+  seen` on its 20 papers found 6 stored, and three other stored papers that bore on its
+  first stage (from the first check's OpenAlex coverage pass).
+- **v1:** "a probe on the agent's own activations separates the harmful and harmless twins
+  of the same action." Owner calls: authorization labels count; matched pairs are the core.
+  Taken by The Agent Knew (2610.17301; confirmed by a fresh second reader, who also found
+  the twin-only score) and Form, Not Granted (Zenodo, found by following a synthesis paper's
+  reference [7]).
+- **v2:** the far field, twins that differ only in environment state the agent observes,
+  with no words naming the deciding fact (owner call: the line is lexical). 24 queries, 47
+  candidates, 0 matches; nearest NetOps Safety Signals (2609.14422), which has state-dependent
+  harm but no twins. A closing screen surfaced a design warning (2606.30449) that had been
+  stored and unjudged.
+- **After:** a reuse ledger in the research project, mapping the plan back to prior work,
+  and an audit of the handoff's 46 items against the findings.
+

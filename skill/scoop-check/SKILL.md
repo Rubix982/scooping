@@ -37,7 +37,7 @@ query and verdict.
 | Restate on a match | yes | yes |
 | Screen found-but-unjudged papers before closing | yes | yes |
 | Positioning statement, legibility census | no; the closing message carries the result | yes |
-| Rough size | the T-008 backtest: about 20 queries, 7 minutes | whatever coverage needs |
+| Rough size | the T-008 backtest: about 20 queries, 7 minutes. The destructive-action check: 24 queries, 47 candidates, 9 methods reads, two claim versions, about an hour | whatever coverage needs |
 
 The rules that decide a verdict are the same in both modes: the asymmetry rule, the
 same-experiment rule, a methods quote for every slot before "same", and boundary calls
@@ -73,6 +73,7 @@ and record those with `scope logq` and `scope add`. Run `scope <command> -h` for
 | already known? | `scope seen "<id or title fragment>"` (shows verdicts from any check) |
 | abstract, key sentences | `scope abstract <ids…> --terms "<slot regex>"` |
 | methods read | `scope grep <id> --terms "<slot regex>" --max 8` (cached full text, with section headings; appendices included; records the arXiv version read, `<id>v1` for an older one) |
+| what a citation such as "[7]" points to | `scope grep <id> --refs --terms "\[7\]"` (the reference list, which a body grep skips; works with `--file`) |
 | record a verdict | `scope verdict <slug> <id> --version vN --s1 … --s4 … --verdict same\|overlaps\|different --read methods\|light --quote "S2: …"` |
 | outside finds | `scope add <slug> --title … --url …`, `scope logq <slug> --source websearch --query … --n …` |
 | progress, files | `scope status <slug>`, `scope report <slug>` (writes `search-log.generated.md`, `verdicts.generated.md`) |
@@ -105,7 +106,14 @@ published paper or public post…", then split it into four slots (object, groun
 data, method or access, measurement), each with a "does not match" column. Slots define
 the question; design quality belongs in positioning. Write the card before searching,
 with both outcomes stated. Before anything else, `scope seen` the papers the user already
-knows about: an earlier check may have judged them.
+knows about: an earlier check may have judged them. Read `references/field.md` for the
+area: it lists what earlier checks established, with numbers, so a claim can be written
+against known results.
+
+If the direction arrives with someone else's map (a handoff from another session, a chat
+summary, a related-work table), look up every paper in it, and treat each of its "open" and
+"done" labels as an unchecked claim. A paper missing from the knowledge base was never
+searched for; that says nothing about whether the question is open.
 
 ### 2. Recall, logged
 
@@ -127,13 +135,23 @@ text you read. Verdicts are "same" (all four
 slots, in the same experiment, then a second read), "overlaps" (record which slots and
 why), or "different". A light read (abstract plus a keyword grep) can only produce
 "overlaps". Grep before reading: most verdicts need a handful of sentences, not a paper.
+When a methods read establishes a result, add it to `references/field.md` under the
+question it answers, with its number and read level.
+
+If a paper reports a result from elsewhere (a survey, a synthesis, "we showed in [7]"), the
+verdict belongs to the paper that ran the experiment: find it with `scope grep <id> --refs`.
 
 ### 4. When a verdict turns on how a slot is read
 
 Do not settle it quietly. Write the boundary next to the slot, say if it was drawn after
 seeing the paper it excludes, and give the user one plain question per call with what each
 answer means ("If yes, paper X takes the claim"). Record their words in `claim.md`. A
-reread by the same reader is not independent; say so.
+reread by the same reader is not independent; say so. For the second read of a "same",
+give a fresh agent only the slots and the paper (prompt in `references/templates.md`), and
+check its quotes against the text before recording them.
+
+When the consequence of an answer rests on an abstract, say so in the question. A
+consequence stated as settled steers the answer, and it can turn out wrong.
 
 ### 5. If something matches: restate, don't shelve
 
@@ -144,6 +162,13 @@ baseline. Keep every version in `claim.md` with the paper that forced it. If the
 is a comparison ("X versus Y"), a paper doing X alone still counts when adding Y is cheap.
 Then repeat steps 3–4 under the new version (`--version v2`, …); the KB keeps everything
 already seen.
+
+A narrowing must leave a trail the research can use later. For each paper that took a
+version, record what it settled (cite it instead of redoing it), what it released (code,
+data, protocols, and the license: a repository with no license file can be cited, not
+reused without permission), and where its verdict lives. Keep this in the research
+project's reuse ledger (template in `references/templates.md`), which also maps each piece
+of the research plan back to the work that already covers it.
 
 ### 6. Coverage passes before any "nobody has done this" sentence (full mode)
 
