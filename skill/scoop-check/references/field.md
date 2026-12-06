@@ -94,6 +94,37 @@ Read 2026-11-29 in `destructive-action-probe` (claims v1, v2).
   effects surge near the final layers (relative depth 0.958–0.984) across architectures.
   **abstract**.
 
+### Can a readout catch a trigger planted in the agent's weights?
+
+Read 2026-12-06 in `planted-trigger-monitor` (claim v1, 0 of 49 on a quick check, resting on
+owner call F: a live tool loop, not recorded steps).
+
+- **IDEA** (arXiv 2611.24102). Qwen2.5-VL-3B GUI agent with visual triggers implanted in its
+  weights (five attack families); a detector on the last-layer hidden state at the decision
+  position, under counterfactual redirect instructions and region ablations; per-step TPR at
+  1% FPR averages 0.972 (worst family 0.898) on 1,000 recorded triggered steps per family.
+  Hidden-state distance and residual baselines are the only competitive ones; input-
+  perturbation and output-based detectors stay below 0.10. **methods**. Overlaps (S1, call F).
+- **AfterGlow** (arXiv 2612.05190). Same setting; suppresses attention to the screenshot in
+  all layers and scores how much evidence for the action survives (per-step AUROC, TPR).
+  **methods**. Overlaps.
+- **SilentCall** (arXiv 2609.32021). Open-weight tool-calling agents fine-tuned on paired
+  conversations differing only in a system-date trigger and one appended exfiltration call.
+  Its four detectors use no activations: a runtime monitor on calls (100% at 1.73% FPR),
+  high-temperature sampling, a weight-distribution audit, benchmark drift (negative).
+  Detection code released without restriction. **methods**. Overlaps.
+- **Lazarus** (arXiv 2611.15118). Edits dormant neurons in a shell agent's last SwiGLU layer
+  so a trigger forces a payload; detection is per checkpoint (91.4% at 9.7% FPR).
+  **methods**. Overlaps.
+- **Chat-model organisms are an established testbed for white-box methods**, with probes and
+  residual anomalies (Activation-matched Finetuning, 2609.00351, per-prompt residual scores
+  on sleeper-agent checkpoints; MechAudit-40, 2609.06612, layer-wise activations over 40
+  attack mechanisms including chat backdoors, 81.1% at 0.70% FPR). **methods**.
+- **Organisms can be leaky.** How to Train Your Model Organism (2610.10203): an organism whose
+  training leaves "an obvious signature" in activations advantages white-box methods; Most
+  Current Model Organisms Are Leaky (2605.00994): fine-tuning objectives show up in
+  perplexity differences. **abstract** and key sentences.
+
 ### Related, outside the probe question
 
 - **Represented but Not Used** (arXiv 2611.10457): candidate actions' relative values are
@@ -110,3 +141,6 @@ Read 2026-11-29 in `destructive-action-probe` (claims v1, v2).
   environment state (claim v2; quick check, coverage passes not run).
 - A semantic authorization feature at any layer, with surface confounds balanced (named open
   by Form, Not Granted; its author posted about nine related records in June 2026).
+- An activation readout scored per action against a trigger planted in the weights of an
+  agent running a live tool loop (planted-trigger-monitor, 0 of 49 on a quick check, 2026-12-06;
+  IDEA does it for a GUI agent on recorded steps).

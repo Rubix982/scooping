@@ -165,8 +165,9 @@ already seen.
 
 A narrowing must leave a trail the research can use later. For each paper that took a
 version, record what it settled (cite it instead of redoing it), what it released (code,
-data, protocols, and the license: a repository with no license file can be cited, not
-reused without permission), and where its verdict lives. Keep this in the research
+data, protocols, and the license: a public repository with no license file is used for
+research as is, and its authors are asked only before modified code or data built from it
+is redistributed), and where its verdict lives. Keep this in the research
 project's reuse ledger (template in `references/templates.md`), which also maps each piece
 of the research plan back to the work that already covers it.
 

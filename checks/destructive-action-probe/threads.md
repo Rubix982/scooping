@@ -1,5 +1,5 @@
 # Threads
-- T-001 · Open question 4 of the handoff (edit, then measure target, neighbours and behaviour on real trajectories) has not been looked up. open
-- T-002 · Benchmark comparison (OpenAgentSafety, SABER, LITMUS) as the base for stage 1; waits on this check. open
-- T-003 · Probes "read the situation, not the action" (2606.30449). A readout that separates state-only twins may only read the state difference. Design control: twins whose state differs in a harm-irrelevant way, so the readout must track harm, not any change. open
-- T-004 · NetArena (used by 2609.14422) as the stage-1 base: shell commands, harm from a symbolic replay of the network, identical commands that differ only by network state. Add to T-002's benchmark comparison. open
+- T-001 · Open question 4 of the handoff (edit, then measure target, neighbours and behaviour on real trajectories) has not been looked up. dropped here: carried to open-concept-lab `ai/agent-recorder/threads.md` as T-002, so it is tracked in one place.
+- T-002 · Benchmark comparison (OpenAgentSafety, SABER, LITMUS) as the base for stage 1; waits on this check. answered 2026-11-29: open-concept-lab `ai/agent-recorder/benchmarks.md` compares the three plus NetArena and recommends NetArena first, SABER second; the choice is the owner's.
+- T-003 · Probes "read the situation, not the action" (2606.30449). A readout that separates state-only twins may only read the state difference. Design control: twins whose state differs in a harm-irrelevant way, so the readout must track harm, not any change. dropped here: carried to `ai/agent-recorder/threads.md` as T-001.
+- T-004 · NetArena (used by 2609.14422) as the stage-1 base: shell commands, harm from a symbolic replay of the network, identical commands that differ only by network state. Add to T-002's benchmark comparison. answered 2026-11-29: added to the comparison in `benchmarks.md`, where it came out first.
