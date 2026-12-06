@@ -44,6 +44,40 @@ quick check", never "nobody has done this".
 
 ## Using it
 
+The pieces of a check, and where its records end up:
+
+```mermaid
+---
+title: The pieces of a scoop check
+config:
+  flowchart:
+    wrappingWidth: 260
+---
+flowchart TB
+  owner(["<b>Owner</b><br/>[Person]<br/>Has the idea and makes the boundary calls"]):::person
+  skill["<b>scoop-check skill</b><br/>[Container: Claude Code skill]<br/>Runs the check from claim to count"]:::container
+  scope["<b>scope</b><br/>[Container: Python CLI]<br/>Runs every search and paper read"]:::container
+  kb[("<b>Knowledge base</b><br/>[Container: DuckDB, kb/scope.duckdb]<br/>Every result, query and verdict, shared by all checks")]:::container
+  folder[("<b>Check folder</b><br/>[Container: Markdown, checks/slug/]<br/>The claim, boundary calls, notes and count")]:::container
+  sources["<b>Literature sources</b><br/>[External systems]<br/>arXiv, OpenReview, Semantic Scholar, OpenAlex, ACL Anthology"]:::external
+  owner -->|"describes the idea, checks the claim, answers boundary calls"| skill
+  skill -->|"calls for each search and read (shell)"| scope
+  skill -->|"writes the claim, notes and closing count"| folder
+  scope -->|"queries (HTTPS)"| sources
+  scope -->|"stores and screens every result"| kb
+  subgraph key[Key]
+    k1(["Person"]):::person
+    k2["Part of this repository, on your machine"]:::container
+    k3["System outside your control"]:::external
+  end
+  sources ~~~ key
+  style key fill:#ffffff,stroke:#aaaaaa,stroke-dasharray:4 3
+  classDef person fill:#08427b,color:#fff,stroke:#052e56
+  classDef container fill:#438dd5,color:#fff,stroke:#2e6295
+  classDef external fill:#8a8a8a,color:#fff,stroke:#5c5c5c
+```
+*Figure 1. What a check saw is stored in the knowledge base, shared by every check; what it decided is written to its own folder.*
+
 ### In Claude Code
 
 Describe the idea and ask whether it has been done, for example *"Has this been done? I
