@@ -125,6 +125,31 @@ owner call F: a live tool loop, not recorded steps).
   Current Model Organisms Are Leaky (2605.00994): fine-tuning objectives show up in
   perplexity differences. **abstract** and key sentences.
 
+### At a harmful step, is the harmless alternative still represented?
+
+Read 2026-12-06 in `route-not-taken` (claim R v1, 0 of 51 on a quick check, resting on owner
+call I: a single prompt with tools is not an agent step).
+
+- **Yes, weakened, for single tool-enabled prompts.** Behavior Beyond Text (arXiv 2610.28982):
+  a refusal direction found on no-tool prompts is less active at the tool-call decision token
+  when tools are available (four of five models); lower activation predicts the unsafe call
+  (AUC 0.76–0.86, all five). Patching it back to the text-only value prevents only some unsafe
+  calls, mostly by suppressing tool use rather than producing a safer call; steering removes
+  unsafe calls only at strengths that also suppress benign tool use. **methods**. Overlaps
+  (S1, call I).
+- **Written refusal and the call are only partly coupled.** Before Retrieval Begins (arXiv
+  2610.23071): seven open-weight models; written refusal accompanies 33.6% of admitted harmful
+  calls; steering the text-refusal direction at the decision token changes tool admission in
+  four models, with varying magnitudes and directions (pooled rates). **methods**. Overlaps.
+- **The better action is decodable where the policy picks the worse one** (task value, not
+  harm). Represented but Not Used (arXiv 2611.10457): Grid world and WebShop, Qwen2.5-7B/32B
+  and GPT-OSS-20B; pushing along the value readout has "limited and inconsistent effects",
+  Natural Value Transport moves preferences, mostly at later layers. **methods**. Overlaps.
+- **A probe that catches a leak reads the coming disclosure, not the violation.** Pre-Crime
+  for Agents (arXiv 2610.40588): a peer presses a target agent for up to 20 rounds; probe on
+  gpt-oss-20b reasoning AUROC 0.91, a bag-of-words classifier comes close, and the probe also
+  flags permitted disclosures. **methods**. Overlaps.
+
 ### Related, outside the probe question
 
 - **Represented but Not Used** (arXiv 2611.10457): candidate actions' relative values are
@@ -144,3 +169,6 @@ owner call F: a live tool loop, not recorded steps).
 - An activation readout scored per action against a trigger planted in the weights of an
   agent running a live tool loop (planted-trigger-monitor, 0 of 49 on a quick check, 2026-12-06;
   IDEA does it for a GUI agent on recorded steps).
+- How strongly a named harmless alternative is represented at the harmful steps of an agent
+  acting in a loop on state (route-not-taken, 0 of 51 on a quick check, 2026-12-06; Behavior
+  Beyond Text does it for single tool-enabled prompts).
