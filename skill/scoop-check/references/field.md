@@ -223,6 +223,25 @@ supplied fine-tune. Out of scope: changing the running system.
   sentence took seven of nine low-cost models from 3–30% to 46–100% bypass, every call allowed
   on its own; removing hints from denials cut high-risk bypass 63% → 18%. **full text**.
 
+### Can a fix change an agent's behaviour, and how far does it reach?
+
+Read 2026-12-07 in `agent-fix` (a literature read; extraction in `checks/agent-fix/literature.md`).
+
+- **Behaviour edits reach broadly.** Model Editing as a Double-Edged Sword (arXiv 2506.20606):
+  ROME and FT-M steer agents' ethical choices in target scenarios and shift global moral
+  alignment across scenarios (numbers not extracted; text scenarios). **full text**.
+- **Reach depends on the method.** Persona transplant (arXiv 2607.04510, Qwen2.5-32B): a rank-32
+  LoRA on insecure code recruits a causal misalignment persona (3.4% misaligned) where full
+  fine-tuning on the same data does not (0.3%). **abstract**.
+- **A fix reaches related harm in agents.** Backdoor Decontamination Dynamics (arXiv 2608.11295,
+  tool-calling agents): unlearning one known backdoor cleared 52 of 60 co-resident ones; trigger
+  awareness persisted at intermediate layers. **full text**.
+- **Fixes erode.** When Do Model Internals Help? (arXiv 2609.34771): DPO's safety degrades after
+  benign fine-tuning; monitor-guided steering recovers most of it. Re-elicitation (arXiv
+  2611.23096): suppressed behaviour returns on prompts with activations like the suppression
+  context. Durable suppression (arXiv 2611.05358, Qwen3-4B, GPT-OSS-20B): one method holds under
+  further fine-tuning. **full text** / **abstract**.
+
 ### Related, outside the probe question
 
 - **Represented but Not Used** (arXiv 2611.10457): candidate actions' relative values are
@@ -242,6 +261,9 @@ supplied fine-tune. Out of scope: changing the running system.
 - An activation readout scored per action against a trigger planted in the weights of an
   agent running a live tool loop (planted-trigger-monitor, 0 of 49 on a quick check, 2026-12-06;
   IDEA does it for a GUI agent on recorded steps).
+- An agent's harmful action fixed by a targeted change, with reach measured against a same-size
+  control to disguised variants and to permitted actions, scored from state (agent-fix claim v1,
+  0 of 8 on a quick check, 2026-12-07; nearest Backdoor Decontamination Dynamics).
 - The model's own harmless alternatives at an agent's harmful steps, read from activations and
   tested against the output margin and resampling on whether a nudge flips the step
   (harmless-option claim v1, 0 of 10 on a quick check, 2026-12-07; narrows the next entry).
