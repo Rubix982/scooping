@@ -213,5 +213,6 @@ through `scope grep`, mostly abstract, introduction and results.
   acting in a loop on state (route-not-taken, 0 of 51 on a quick check, 2026-12-06; Behavior
   Beyond Text does it for single tool-enabled prompts).
 - A readout trained on the agent model's own answers as a judge of permission, read while the
-  agent acts, against over-reach the acting model believes allowed (agent-permission
-  literature read, 2026-12-07; not searched as a claim).
+  agent acts, against over-reach the acting model believes allowed (agent-permission claim
+  v1, 0 of 8 on a quick check, 2026-12-07; Says Block, Still Acts has the transfer on
+  stated-policy scenarios without per-action scoring).

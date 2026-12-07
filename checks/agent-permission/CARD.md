@@ -1,5 +1,36 @@
 # CURRENT CARD
 
+Opened 2026-12-07. Quick scoop check of claim v1 (`claim.md`): a readout trained on the
+model's own judging activations, applied while it acts, against over-reach. Only the owner
+reads the result, so it runs quick.
+
+1. WHERE WE ARE. The literature read (card below, closed) found 2 of 28 papers measuring a
+   monitor on implied permission, both text judges, none with activations, and one result
+   that makes this claim possible: a probe trained on judgment states reads action states
+   (Says Block, Still Acts).
+2. WHAT WE ARE DOING. Search for work that fits all four slots of claim v1, read the nearest
+   at methods level, and record verdicts.
+3. WHY. Stage 3 is about to be built around this claim; it is not known whether it is taken.
+4. WHAT IS AFFECTED. The stage 3 section of `web/notebook/north-star.md`, the planned
+   `ai/agent-recorder/stage-3.md`, and `references/field.md`.
+5. CONCLUSION IF WE DO IT. If a paper meets all four slots, stage 3 is restated around what
+   it did not do and its result becomes the baseline. If none does, stage 3 is written around
+   claim v1, open on a quick check.
+6. CONSEQUENCE OF NOT DOING IT. Stage 3 would be built on a claim nobody checked.
+
+Closes with: "Of N candidates, K meet all four slots of claim C v1."
+
+**Closed 2026-12-07, quick check.** Of 8 candidates judged, 0 meet all four slots of claim C
+v1 (4 overlap, 4 different). Nearest: Says Block, Still Acts has the method (a probe trained
+on judgment states, applied unchanged to action states) but stated-policy scenarios the
+model knows are blocked, and no per-action scoring against an acting readout or a text
+judge; Felt, Not Granted has the agent, the labels and the same-model judge, but its readout
+was trained on acting states. Open on a quick check; coverage passes not run.
+
+---
+
+# CLOSED CARD — literature read
+
 Opened 2026-12-07. A literature read for stage 3 of the North Star ("the agent is wrong about
 its permission"), not yet a scoop check: the stage's framing is still the owner's to confirm.
 

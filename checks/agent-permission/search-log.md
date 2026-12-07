@@ -18,3 +18,16 @@ Agents (2605.18583) and Coding Agents Are Guessing (2607.02294). 28 papers read:
 - Vicentino's control papers (refs [1]–[3], [5], [8] of Located, Not Secured) not read.
 - OpenReview, Google Scholar, blogs and forums not searched.
 - Many hits from queries 162–164 (about 300 screened) were triaged by title only.
+
+## Quick check of claim v1 (2026-12-07)
+
+Queries 188–207: arXiv on judgment–action gaps, probes transferred from judging to acting,
+knowing–doing gaps, self-evaluation readouts, judges distilled into probes; OpenAlex (two);
+the ACL Anthology (one regex); forward citations of Says Block, Still Acts (2609.35870; the
+first call hit HTTP 429, the retry returned one citer) and of 2611.39420 (none). Closing
+screen over all unjudged hits naming a readout and a judgment or permission term: 152 hits,
+triaged by title; the plausible ones were judged. 8 verdicts: 4 overlaps, 4 different.
+
+Not reached (quick check): people (authors of Says Block, Still Acts and Felt, Not Granted
+not swept), OpenReview, Google Scholar, blogs and forums; the probing-for-deception line
+(probes trained in one context and applied in another) was not searched under that name.

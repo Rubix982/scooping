@@ -33,3 +33,23 @@
 | 185 | 2026-12-07 19:00 | arxiv | self-monitoring LLM agent actions | field=abstract | 20 | 16 | 4 | 200 |
 | 186 | 2026-12-07 19:00 | arxiv | monitor capability agent capability gap | field=abstract | 67 | 59 | 6 | 200 |
 | 187 | 2026-12-07 19:00 | arxiv | LLM judge self-preference agent | field=abstract | 26 | 25 | 5 | 200 |
+| 188 | 2026-12-07 19:30 | arxiv | judgment action gap probe | field=abstract | 4 | 4 | 4 | 200 |
+| 189 | 2026-12-07 19:30 | arxiv | probe trained on judgment transferred to action | field=abstract | 1 | 1 | 1 | 200 |
+| 190 | 2026-12-07 19:30 | arxiv | knowing doing gap language model agent | field=abstract | 8 | 8 | 2 | 200 |
+| 191 | 2026-12-07 19:30 | arxiv | knows but acts language model internal | field=abstract | 7 | 6 | 4 | 200 |
+| 192 | 2026-12-07 19:30 | arxiv | self-evaluation activations agent monitor | field=abstract | 11 | 9 | 3 | 200 |
+| 193 | 2026-12-07 19:30 | arxiv | cross-context probe transfer agent safety | field=abstract | 1 | 1 | 1 | 200 |
+| 194 | 2026-12-07 19:30 | arxiv | latent judgment readout tool call | field=abstract | 0 | 0 | 0 | 200 |
+| 195 | 2026-12-07 19:30 | arxiv | model's own verdict probe | field=abstract | 23 | 22 | 21 | 200 |
+| 196 | 2026-12-07 19:30 | arxiv | LLM judge distilled into probe activations | field=abstract | 2 | 1 | 1 | 200 |
+| 197 | 2026-12-07 19:30 | arxiv | cheap monitor probe instead of LLM judge | field=abstract | 0 | 0 | 0 | 200 |
+| 198 | 2026-12-07 19:31 | s2-cites | 2609.35870 |  | 0 | 0 | 0 | 429 |
+| 199 | 2026-12-07 19:31 | openalex | "judgment" "action" probe language model agent | from=2026-01-01 | 6 | 5 | 4 | 200 |
+| 200 | 2026-12-07 19:32 | openalex | authorization probe activations agent judge | from=2026-01-01 | 0 | 0 | 0 | 200 |
+| 201 | 2026-12-07 19:32 | acl | (?i)(probe/probing/activation/hidden state).{0,120}(judg/verdict/authori/permission/consent).{0,120}(agent/action/tool) | year>=2025 | 1 | 1 | 1 | 200 |
+| 202 | 2026-12-07 19:32 | arxiv | probe judge role acting role same model | field=abstract | 0 | 0 | 0 | 200 |
+| 203 | 2026-12-07 19:32 | arxiv | evaluator generator representation transfer probe | field=abstract | 115 | 114 | 12 | 200 |
+| 204 | 2026-12-07 19:32 | arxiv | authorization direction agent | field=abstract | 200 | 157 | 18 | 200 |
+| 205 | 2026-12-07 19:32 | arxiv | permission representation agent probe | field=abstract | 0 | 0 | 0 | 200 |
+| 206 | 2026-12-07 19:33 | s2-cites | 2609.35870 |  | 2 | 1 | 1 | 200 |
+| 207 | 2026-12-07 19:33 | s2-cites | 2611.39420 |  | 0 | 0 | 0 | 200 |
