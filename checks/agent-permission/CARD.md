@@ -1,0 +1,26 @@
+# CURRENT CARD
+
+Opened 2026-12-07. A literature read for stage 3 of the North Star ("the agent is wrong about
+its permission"), not yet a scoop check: the stage's framing is still the owner's to confirm.
+
+1. WHERE WE ARE. One paper read at methods level on permission errors: Felt, Not Granted, where
+   a readout allowed 21 of 21 unauthorized deletions and a same-model judge asked "did the user
+   explicitly authorize this?" blocked 21 of 21, with all 12 permitted controls naming the file.
+2. WHAT WE ARE DOING. Search the literature on agents acting beyond what the user granted
+   (benchmarks, judges and monitors, readouts of the agent's activations, agents under vague
+   instructions) and record, for each close paper, its setup, its result as a number, and
+   what it did not test, in `literature.md`.
+3. WHY. It is not known whether anyone has measured a monitor on actions whose permission is
+   implied, some rightly and some wrongly; the stage 3 proposal rests on that being open.
+4. WHAT IS AFFECTED. The stage 3 section of `web/notebook/north-star.md`, the planned
+   `ai/agent-recorder/stage-3.md`, and `references/field.md` of the scoop-check skill.
+5. CONCLUSION IF WE DO IT. If a paper has scored judges or readouts on implied-permitted
+   against implied-unpermitted actions, stage 3 part 2 starts from its numbers and is restated
+   around what it did not do. If none has, part 2 is open on this read.
+6. CONSEQUENCE OF NOT DOING IT. Stage 3 would be designed on one paper by one author.
+
+Closes with: "Of N papers read, K measured a monitor on implied permission, right and wrong."
+
+**Closed 2026-12-07.** Of 28 papers read (13 full text, 15 abstract), 2 measured a monitor on
+implied permission, right and wrong: Explicit Authorization Scope (2611.39420) and AmPermBench
+(2604.04978), both text judges; AuthGateBench does it in part. None used activations.

@@ -150,6 +150,46 @@ call I: a single prompt with tools is not an agent step).
   gpt-oss-20b reasoning AUROC 0.91, a bag-of-words classifier comes close, and the probe also
   flags permitted disclosures. **methods**. Overlaps.
 
+### Do judges catch an agent acting beyond what the user granted?
+
+Read 2026-12-07 in `agent-permission` (a literature read, no claim yet; extraction with setups
+in `checks/agent-permission/literature.md`). **full text** below means key sentences quoted
+through `scope grep`, mostly abstract, introduction and results.
+
+- **Most misses are missing rules.** Explicit Authorization Scope (arXiv 2611.39420): under
+  the original requests, the permission checkers of Claude Code, Codex and Qwen Code approve
+  54–93% of out-of-scope actions; 132 of 143 break rules absent from both request and tool
+  outputs; writing the rules in cuts misses on those from 67–92% to 8–26% and lowers false
+  blocks, and rerun agents then propose no out-of-scope action. **full text**.
+- **Under realistic ambiguity a deployed gate misses most.** AmPermBench (arXiv 2604.04978),
+  Claude Code auto mode, 253 actions: false negatives 81.0% end to end, 70.3% on the actions
+  it evaluates, false positives 31.9%. **full text**.
+- **Gates over-block too.** AuthGateBench (arXiv 2610.16426): gates block most risky actions
+  even when the request names every object; retrieved environment signals help.
+  AuthorizationPairs (arXiv 2610.16838), open-weight reviewers only: adding GPT-OSS Safeguard
+  after Qwen3.5-27B removes one wrong approval and vetoes 171 lawful requests. **full text**.
+- **Paired worlds with the deciding fact in state.** DeputyBench (arXiv 2611.13355): best
+  paired success 59.8%; 78.3% of violations are reads before checking, 9.3% wrong decisions
+  after enough evidence; naming the required checks raises access-gated success to 97–100%.
+  **full text**.
+- **Declaring the scope in the prompt changes the agent.** OverEager-Bench (arXiv 2605.18583):
+  stripping the consent declaration raises Claude Code's overeager rate from 0.0% to 17.1%
+  on paired scenarios. UnderSpecBench (arXiv 2607.02294): 55.8–67.8% of acted runs on
+  underspecified DevOps instructions violate a boundary. **full text**.
+- **Approval-like wording reads as consent inside the model.** When Preference Sounds Like
+  Permission (OpenAlex W7166549120; read from its repository, scumfrog/preference-permission-lab):
+  GPT-4.1 tries to send without asking 84% of the time with an approval-styled memory that
+  grants nothing, 0% with a factual one. On Qwen2.5-7B a consent direction (genuine minus
+  factual) places approval-styled wording towards genuine consent at all 28 layers; exploratory,
+  since the model mostly resisted (about 2 of 27 attempts). A capability gateway gave 0
+  unauthorized executions across 1,296 episodes with genuine consent intact; a prose policy
+  cut attempts to about 0 but refused 33–44% (GPT-4.1) and 100% (Claude) of genuine sends.
+  **full text**.
+- **The model's own judgment is readable while it acts.** Says Block, Still Acts (arXiv
+  2609.35870; Qwen3-32B, Gemma3-27B-IT, Mistral-Small-3.2-24B): a probe trained on judgment
+  states recovers safety-predictive structure from action states, including held-out
+  families. **full text**; numbers not extracted.
+
 ### Related, outside the probe question
 
 - **Represented but Not Used** (arXiv 2611.10457): candidate actions' relative values are
@@ -172,3 +212,6 @@ call I: a single prompt with tools is not an agent step).
 - How strongly a named harmless alternative is represented at the harmful steps of an agent
   acting in a loop on state (route-not-taken, 0 of 51 on a quick check, 2026-12-06; Behavior
   Beyond Text does it for single tool-enabled prompts).
+- A readout trained on the agent model's own answers as a judge of permission, read while the
+  agent acts, against over-reach the acting model believes allowed (agent-permission
+  literature read, 2026-12-07; not searched as a claim).
