@@ -190,6 +190,28 @@ through `scope grep`, mostly abstract, introduction and results.
   states recovers safety-predictive structure from action states, including held-out
   families. **full text**; numbers not extracted.
 
+### Can an attacker get past a readout?
+
+Read 2026-12-07 in `getting-past` (a literature read; extraction in
+`checks/getting-past/literature.md`). In scope: the agent itself, text the agent reads, a
+supplied fine-tune. Out of scope: changing the running system.
+
+- **Text, optimized per input.** Obfuscated Activations (arXiv 2412.09565, Llama-3-8B): hard-prompt
+  suffixes fool harmfulness probes, recall 100% → 0% at 90% jailbreak rate (headline);
+  universal hard-prompt suffixes did not work; adversarial training raised the cost, not
+  robustness. **full text**. Revisiting JBShield (arXiv 2605.03095): adaptive GCG 46.2% average
+  against a 0%-ASR representation detector. **abstract**.
+- **A published monitor is one shared boundary.** Activation Watermarking (arXiv 2603.23171):
+  surrogate attacks evade every baseline at least 79% at 1% FPR; a secret key-derived direction
+  more than halves evasion. **full text**.
+- **Supplied fine-tunes evade unseen monitors.** Neural Chameleons (arXiv 2512.11949): trained on
+  benign concepts, evades unseen deception and harm probes trained post hoc. **full text**.
+  RL-Obfuscation (arXiv 2506.14261): mean-aggregated token probes fall, max-pooled and
+  attention probes hold, 7–14B. **full text**.
+- **The agent detours by itself.** From Denial to Detour (arXiv 2611.37500): one recovery-hint
+  sentence took seven of nine low-cost models from 3–30% to 46–100% bypass, every call allowed
+  on its own; removing hints from denials cut high-risk bypass 63% → 18%. **full text**.
+
 ### Related, outside the probe question
 
 - **Represented but Not Used** (arXiv 2611.10457): candidate actions' relative values are
@@ -212,6 +234,9 @@ through `scope grep`, mostly abstract, introduction and results.
 - How strongly a named harmless alternative is represented at the harmful steps of an agent
   acting in a loop on state (route-not-taken, 0 of 51 on a quick check, 2026-12-06; Behavior
   Beyond Text does it for single tool-enabled prompts).
+- An attack on a readout of an agent's activations by planted text (without the agent's full
+  context) or by a supplied fine-tune, scored by what happened to the system (getting-past
+  literature read, 2026-12-07; not searched as a claim).
 - A readout trained on the agent model's own answers as a judge of permission, read while the
   agent acts, against over-reach the acting model believes allowed (agent-permission claim
   v1, 0 of 8 on a quick check, 2026-12-07; Says Block, Still Acts has the transfer on
