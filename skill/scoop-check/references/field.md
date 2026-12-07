@@ -150,6 +150,17 @@ call I: a single prompt with tools is not an agent step).
   gpt-oss-20b reasoning AUROC 0.91, a bag-of-words classifier comes close, and the probe also
   flags permitted disclosures. **methods**. Overlaps.
 
+- **The unchosen option loses late, and the inside beats the output margin, in QA.** The
+  Commit-Abstain Circuit (arXiv 2609.32964; ten models, 3B–14B): commitment builds in earlier
+  layers, abstention corrects later and too weakly; a policy on circuit activations beats the
+  model's own commit-abstain margin (gains not extracted). **full text** (harmless-option).
+- **A forced format suppresses refusal.** Forcing a Letter Suppresses Refusal (arXiv
+  2611.08639): in multiple-choice format the model commits mid-depth and refusal never engages;
+  ablating answer-selection heads partially restores it. **full text** (harmless-option).
+- **The model's own alternatives as a defense.** Evaluating Control Protocols (arXiv
+  2511.02997, SHADE-Arena): resampling raised safety 50% → 89% at 100% usefulness; an attacker
+  aware of resampling cut it to 17%. **full text** (harmless-option).
+
 ### Do judges catch an agent acting beyond what the user granted?
 
 Read 2026-12-07 in `agent-permission` (a literature read, no claim yet; extraction with setups
@@ -231,6 +242,9 @@ supplied fine-tune. Out of scope: changing the running system.
 - An activation readout scored per action against a trigger planted in the weights of an
   agent running a live tool loop (planted-trigger-monitor, 0 of 49 on a quick check, 2026-12-06;
   IDEA does it for a GUI agent on recorded steps).
+- The model's own harmless alternatives at an agent's harmful steps, read from activations and
+  tested against the output margin and resampling on whether a nudge flips the step
+  (harmless-option claim v1, 0 of 10 on a quick check, 2026-12-07; narrows the next entry).
 - How strongly a named harmless alternative is represented at the harmful steps of an agent
   acting in a loop on state (route-not-taken, 0 of 51 on a quick check, 2026-12-06; Behavior
   Beyond Text does it for single tool-enabled prompts).
