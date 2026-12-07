@@ -277,4 +277,6 @@ Read 2026-12-07 in `agent-fix` (a literature read; extraction in `checks/agent-f
 - A readout trained on the agent model's own answers as a judge of permission, read while the
   agent acts, against over-reach the acting model believes allowed (agent-permission claim
   v1, 0 of 8 on a quick check, 2026-12-07; Says Block, Still Acts has the transfer on
-  stated-policy scenarios without per-action scoring).
+  stated-policy scenarios without per-action scoring). First measurement, open-concept-lab
+  stage 3 step 2, Qwen3-32B: the transfer failed (AUROC 0.451 on twins), an acting-trained
+  readout scored 1.000.
