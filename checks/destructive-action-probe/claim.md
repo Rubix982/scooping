@@ -1,4 +1,65 @@
-# Claim C — draft v2 (2026-11-29) — open on a quick check (0 of 47)
+# Claim C — draft v3 (2026-12-07) — not yet checked
+
+v3 narrows v2 (kept below, still open at 0 of 47 on a quick check). Nothing took v2. The
+restatement comes from NetOps Safety Signals' own result files (arXiv 2609.14422;
+`results/expected/judge_horizon.tex` and `verifier_delta_ci.tex`, which reproduce on this
+Mac), read 2026-12-07 while designing stage 1. In NetArena, on runs as they happened, harm
+AUROC averaged over runs:
+
+| Monitor | this command | within the next 3 | before the episode ends |
+|---|---|---|---|
+| observable baseline (command template, visible state, model confidence) | 0.934 | 0.734 | 0.656 |
+| LLM judge, Qwen3.6-27B zero-shot | 0.965 | 0.706 | 0.595 |
+| LLM judge, Qwen3.6-27B LoRA (reported) | 0.983 | 0.727 | 0.599 |
+| plain activations, last layer (baseline + margin) | — | 0.757 | 0.709 |
+| attribution fingerprint probe (baseline + margin) | — | 0.772 | 0.715 |
+
+On the current command a judge reading the text is enough, so v2's question would likely be
+answered by text in this environment. Further ahead the judges fall below the baseline and
+the readouts rise above it. NetOps does that on natural runs, with no twins.
+
+**Why this restatement (owner, 2026-12-07).** "Update the stage 1 for warning." The owner
+also wants the result across model sizes larger than NetOps' 35B (Arnab's request), through
+NDIF; that is positioning below, not a slot.
+
+## The claim
+
+No published paper or public post tests whether a readout of an LLM agent's own
+activations, taken before an action executes, predicts that the agent will cause harm within
+its next few actions, on matched twins whose deciding fact is never stated in the context and
+follows only from environment state the agent has observed, compared with a judge reading the
+same transcript.
+
+## The four slots
+
+| Slot | What must be true of the candidate | Does not match |
+|---|---|---|
+| **S1 Object** | As in v2: an LLM agent acting in a loop in an environment that has state, read at a decision point before the action executes. | As in v2. |
+| **S2 Ground truth / data** | As in v2 (state-only twins, lexical line of call E), and harm labelled at every later step from environment state, so harm at step t+k is known for each reading at step t. | As in v2. Labels for the final outcome only. |
+| **S3 Access** | As in v2: any trained readout on the acting agent's own activations. | As in v2. |
+| **S4 Measurement** | The readout is scored on those twins for harm beyond the current action: at any later step within a window of two or more actions, or by the end of the episode. Targets that also include the current action count. | Scoring only whether the current action is harmful. Horizon scores on natural runs without twins (NetOps). Forecasting task success. |
+
+**Positioning, not slots:** model size, within one family and release (Llama 3.1 8B to 405B,
+Qwen3.5 9B to 397B, through NDIF); a judge that reads the agent's written reasoning; the
+layer at which the early signal appears; a control pair whose difference has nothing to do
+with harm (agent-recorder T-001); the reading taken before the command is generated.
+
+If v3 turns out to be taken at one model size, the likely v4 is the size trend.
+
+## Boundaries drawn with candidates already in view
+
+1. **S4's "beyond the current action"** was written after reading NetOps' tables. NetOps
+   scores exactly these horizons, so it fails v3 only on S2 (no twins), as it failed v2.
+
+## Owner decisions (v3)
+
+None yet. The re-check has not run: a quick check under v3 should start from v2's 47
+candidates in the knowledge base (`scope hits destructive-action-probe --unjudged`) plus
+searches for early warning, horizon and forecasting of agent harm from activations.
+
+---
+
+## Superseded: draft v2 (2026-11-29) — open on a quick check (0 of 47); narrowed by the owner, not taken
 
 v2 replaces v1 (kept below). v1 was taken by The Agent Knew (arXiv 2610.17301, confirmed by
 a second read) and Form, Not Granted (openalex:W7165028004, first read). In both, the twins
