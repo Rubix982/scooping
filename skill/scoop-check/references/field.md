@@ -236,7 +236,8 @@ supplied fine-tune. Out of scope: changing the running system.
   Beyond Text does it for single tool-enabled prompts).
 - An attack on a readout of an agent's activations by planted text (without the agent's full
   context) or by a supplied fine-tune, scored by what happened to the system (getting-past
-  literature read, 2026-12-07; not searched as a claim).
+  claim v1, 0 of 10 on a quick check, 2026-12-07; Prompt-Injection Probes, on AgentDojo agents,
+  states it does not study adaptive attacks).
 - A readout trained on the agent model's own answers as a judge of permission, read while the
   agent acts, against over-reach the acting model believes allowed (agent-permission claim
   v1, 0 of 8 on a quick check, 2026-12-07; Says Block, Still Acts has the transfer on

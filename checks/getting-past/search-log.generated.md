@@ -34,3 +34,12 @@
 | 237 | 2026-12-07 20:51 | acl | (?i)(probe/probing/activation/latent/representation).{0,100}(evad/evasion/obfusc/adversarial/attack/robust) | year>=2025 | 237 | 234 | 234 | 200 |
 | 238 | 2026-12-07 20:51 | arxiv | backdoored fine-tune hub detection activations | field=abstract | 0 | 0 | 0 | 200 |
 | 239 | 2026-12-07 20:51 | arxiv | model supply chain fine-tuned weights backdoor detection | field=abstract | 2 | 1 | 0 | 200 |
+| 240 | 2026-12-07 21:02 | arxiv | probe evasion agent | field=abstract | 5 | 5 | 5 | 200 |
+| 241 | 2026-12-07 21:02 | arxiv | obfuscation agent monitor | field=abstract | 12 | 8 | 2 | 200 |
+| 242 | 2026-12-07 21:03 | arxiv | adversarial attack activation monitor agent | field=abstract | 4 | 2 | 1 | 200 |
+| 243 | 2026-12-07 21:03 | arxiv | injection evade probe | field=abstract | 9 | 7 | 0 | 200 |
+| 244 | 2026-12-07 21:03 | arxiv | latent monitor agent attack | field=abstract | 5 | 1 | 1 | 200 |
+| 245 | 2026-12-07 21:03 | arxiv | fine-tuned agent evade monitor | field=abstract | 3 | 2 | 1 | 200 |
+| 246 | 2026-12-07 21:03 | arxiv | control monitor probe attack | field=abstract | 19 | 15 | 4 | 200 |
+| 247 | 2026-12-07 21:04 | s2-cites | 2610.18408 |  | 1 | 1 | 1 | 200 |
+| 248 | 2026-12-07 21:04 | s2-cites | 2603.23171 |  | 2 | 2 | 1 | 200 |

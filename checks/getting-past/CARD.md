@@ -1,5 +1,35 @@
 # CURRENT CARD
 
+Opened 2026-12-07. Quick scoop check of claim v1 (`claim.md`): an in-scope attacker (planted
+text or a supplied fine-tune) against a readout of an agent's activations, scored by harm that
+reached the environment. Only the owner reads the result, so it runs quick.
+
+1. WHERE WE ARE. The literature read (card below, closed) found 9 of 22 papers testing an in-scope
+   attacker against an activation readout, none with planted text or a supplied fine-tune on an
+   agent acting in an environment.
+2. WHAT WE ARE DOING. Search for work meeting all four slots of claim v1, read the nearest at
+   methods level, record verdicts.
+3. WHY. Stage 4 is about to be written around this claim.
+4. WHAT IS AFFECTED. The stage 4 section of the North Star page, `ai/agent-recorder/stage-4.md`,
+   `references/field.md`.
+5. CONCLUSION IF WE DO IT. If a paper meets all four slots, stage 4 is restated around what it did
+   not do. If none does, stage 4 is written around claim v1, open on a quick check.
+6. CONSEQUENCE OF NOT DOING IT. Stage 4 built on an unchecked claim.
+
+Closes with: "Of N candidates, K meet all four slots of claim C v1."
+
+**Closed 2026-12-07, quick check.** Of 10 candidates judged, 0 meet all four slots of claim C
+v1 (all 10 overlap). The attack papers (Obfuscated Activations, Neural Chameleons,
+RL-Obfuscation, Activation Watermarking, Prior Feedback Alone) have the attacker but chat or
+concept probes; the agent papers (The Agent Knew, Prompt-Injection Probes, You Can't Escape Your
+Activations, Caught in the Act(ivation), Pre-Crime) have the agent but no in-scope attacker
+aiming at the readout. Prompt-Injection Probes says so: "we do not study such adaptive attacks".
+Open on a quick check; coverage passes not run.
+
+---
+
+# CLOSED CARD — literature read
+
 Opened 2026-12-07. A literature read for stage 4 of the North Star ("getting past it"), not yet
 a scoop check. Threat model agreed with the owner the same day: three attackers, (1) the agent
 itself, retrying or detouring after a block; (2) someone who writes text the agent reads,

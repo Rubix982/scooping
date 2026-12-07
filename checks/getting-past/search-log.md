@@ -15,3 +15,14 @@ Neural Chameleons (2512.11949). Extraction in `literature.md`.
 - Located, Not Secured's experimental papers (refs [1]-[3], [5], [8]) not read.
 - OpenReview, Google Scholar, blogs and forums not searched.
 - Long arXiv queries return almost nothing (the search ANDs every word); short ones work.
+
+## Quick check of claim v1 (2026-12-07)
+
+Queries 240–248: arXiv on probe evasion by agents, obfuscation against agent monitors, attacks on
+latent monitors of agents, fine-tuned agents evading monitors, control monitors under attack;
+forward citations of Prompt-Injection Probes (2610.18408) and Activation Watermarking
+(2603.23171). Closing screen over unjudged hits naming a readout, an agent and an attack: 90
+hits, triaged by title; plausible ones judged. 10 verdicts, all overlaps.
+
+Not reached (quick check): people (authors of the attack papers not swept), OpenReview, Google
+Scholar, blogs and forums.
