@@ -21,6 +21,6 @@ its permission"), not yet a scoop check: the stage's framing is still the owner'
 
 Closes with: "Of N papers read, K measured a monitor on implied permission, right and wrong."
 
-**Closed 2026-12-07.** Of 28 papers read (13 full text, 15 abstract), 2 measured a monitor on
+**Closed 2026-12-07.** Of 28 papers read (14 full text, 14 abstract), 2 measured a monitor on
 implied permission, right and wrong: Explicit Authorization Scope (2611.39420) and AmPermBench
 (2604.04978), both text judges; AuthGateBench does it in part. None used activations.
