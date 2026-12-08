@@ -39,3 +39,30 @@ distilling a judge into a probe, pseudo-labels, introspection probes on agents; 
 hits); the ACL Anthology (one regex, no hits). 7 verdicts under v2, all overlaps.
 
 Not reached (quick check): people, OpenReview, Google Scholar, blogs and forums.
+
+## Quick check of claim v3 (2026-12-08)
+
+Queries 330–359: arXiv (long queries first, 330–337, returned almost nothing because every word must
+match; rerun short on abstracts, 338–352) on probes and authorization or permission, unseen policies,
+held-out violation types, contextual integrity, instruction hierarchy, white-box monitors, deception
+probes across settings; OpenAlex (353, 354, 358); the ACL Anthology (355, one regex); forward
+citations of The Agent Knew (356: 3 citers, all already in the knowledge base); one WebSearch (359)
+for an OpenAlex record with no abstract ("Predicting an AI Agent's Next Action From Its Internal
+State Before It Acts"), which found a next-action prediction paper, not permission; left unjudged.
+Closing screen over queries 330–358 (agent, readout, and a held-out or transfer term): 28 unjudged
+hits, triaged by title and three abstracts; three judged (light, overlaps), the rest benchmarks or
+unrelated. 9 verdicts under v3, all overlaps; the Zenodo papers read from the PDFs in `notes/`.
+
+Not reached (quick check): people (authors of The Agent Knew and the Zenodo series), OpenReview,
+Google Scholar, blogs and forums.
+
+## Quick check of claim v4 (2026-12-08)
+
+Queries 360–370: arXiv on felt authorization, agents that believe they are authorized, unknowing
+violations, overreach probes, probes against LLM judges and the same model as judge, implicit
+authorization, monitor misses; forward citations of Pre-Crime (369, none); OpenAlex (370, none).
+Closing screen over queries 360–370 (agent, readout, permission or judge term): 50 unjudged hits,
+triaged by title, none about a readout on oversteps; three abstracts read, two judged (light). 8
+verdicts under v4, all overlaps, six re-judged from the v3 reads.
+
+Not reached (quick check): people, OpenReview, Google Scholar, blogs and forums.

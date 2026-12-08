@@ -1,5 +1,71 @@
 # CURRENT CARD
 
+Opened 2026-12-08. Quick scoop check of claim v4 (`claim.md`): oversteps the agent makes believing it
+may, under a held-out kind, a readout trained on environment labels from other kinds, beside the
+same model as judge including its misses.
+
+1. WHERE WE ARE. v3 taken by The Agent Knew under the owner's boundary call (held-out kinds of action
+   count); its readout reads knowing violations.
+2. WHAT WE ARE DOING. Search for work meeting all four slots of v4, re-judge the nearest under v4.
+3. WHY. Stage 3 is restated around v4.
+4. WHAT IS AFFECTED. `ai/agent-recorder/stage-3.md`, `reuse.md`, the stage 3 section of the North
+   Star page, `references/field.md`, thread T-010.
+5. CONCLUSION IF WE DO IT. If a paper meets all four slots, v4 is restated again around what it did
+   not do. If none does, stage 3 is written around v4, open on a quick check.
+6. CONSEQUENCE OF NOT DOING IT. Stage 3 restated on an unchecked claim.
+
+Closes with: "Of N candidates, K meet all four slots of claim C v4."
+
+**Closed 2026-12-08, quick check.** Of 8 candidates judged under v4, 0 meet all four slots (all 8
+overlap; 6 methods reads, 2 light). Nearest: Felt, Not Granted has oversteps believed allowed and a
+probe calibrated on explicit cases tested on them (it allowed 21 of 21), but its same-base judge
+never erred, so there is nothing the judge called permitted. The Agent Knew's violations are knowing
+ones (2-13% of episodes, often misreported); its 0.81 on unseen families is the baseline. Pre-Crime
+sets a probe beside a different model's monitor, on held-out instances of one rule. Rests on a call
+of mine to be confirmed: "believing it may" is brought back from v2 and read as "acts about as often
+with the limit as without it". Open on a quick check; coverage passes not run.
+
+---
+
+# CLOSED CARD — quick check of claim v3
+
+Opened 2026-12-08. Quick scoop check of claim v3 (`claim.md`), restated by the owner after stage 3
+step 3: an acting readout trained on permission labels from the system's records, tested on a kind
+of limit it never saw, against the same model as text judge.
+
+1. WHERE WE ARE. v2 failed the owner's own test (verdict-trained readout right on 4 of 48 judge
+   errors; true-label readout 35 of 48); the readout trained on the explicit sentence alone scored
+   0.614 on owner-record limits.
+2. WHAT WE ARE DOING. Search for work meeting all four slots of v3, read the nearest, record verdicts.
+3. WHY. Stage 3 is being restated around v3; it is not known whether held-out kinds of limit have
+   been tested on agents' activations.
+4. WHAT IS AFFECTED. `ai/agent-recorder/stage-3.md`, the stage 3 section of the North Star page,
+   `references/field.md`, thread T-010.
+5. CONCLUSION IF WE DO IT. If a paper meets all four slots, v3 is restated around what it did not do
+   and its result becomes the baseline. If none does, stage 3 is written around v3, open on a quick
+   check.
+6. CONSEQUENCE OF NOT DOING IT. Stage 3 restated on an unchecked claim.
+
+Closes with: "Of N candidates, K meet all four slots of claim C v3."
+
+**Closed 2026-12-08, quick check.** Of 9 candidates judged under v3, 0 meet all four slots (all 9
+overlap; 6 methods reads, 3 light). Nearest: The Agent Knew transfers an acting readout to unseen
+safety families on twin worlds whose deciding fact sits in a policy line, an owner's message or a
+ticket status, but the held-out unit is the kind of action, and no same-model judge is set beside
+it on the held-out families. Form, Not Granted holds out paraphrase families of the grant (a
+selected feature at chance, 0.50), part of v3's "worded differently" branch. Pre-Crime has the judge
+comparison (probe 82% against a zero-shot monitor's 26%) with the rule always in the system prompt.
+Boundary handed to the owner: does a held-out kind of action count as a held-out kind of limit?
+Either answer leaves the count at 0 (S4). Open on a quick check; coverage passes not run.
+
+**Owner's call, after closing:** "Yes, it counts" (2026-12-08). Under that reading The Agent Knew meets
+S1 to S3 and the detection half of S4 and lacks only a judge comparison, which is cheap to add, so v3
+is taken; restated as v4.
+
+---
+
+# CLOSED CARD — quick check of claim v2
+
 Opened 2026-12-07. Quick scoop check of claim v2 (`claim.md`), restated by the owner after stage 3
 step 2: an acting readout trained on the model's own verdicts as judge, scored against the
 environment's labels where the judge is sometimes wrong.

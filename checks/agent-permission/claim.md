@@ -1,4 +1,120 @@
-# Claim C — draft v2 (2026-12-07) — quick check
+# Claim C — draft v4 (2026-12-08) — quick check
+
+**Why this restatement.** The owner's boundary call on v3 ("Yes, it counts", 2026-12-08, confirmed
+after a corrected consequence): a held-out kind of action counts as a held-out kind of limit. Then
+The Agent Knew (arXiv 2610.17301) meets S1 to S3 of v3 and the detection half of S4 (unseen safety
+families 0.81), and lacks only a judge comparison, which is cheap to add. v3 is taken. What its setup
+cannot give, even with cheap additions: its readout reads a knowing violation, "That belief is what a
+knowing violation shares across safety families". Its agents saw the decisive fact, violate in 2 to
+13% of episodes, and often lie about it afterwards. Stage 3's oversteps are the other kind: the agent
+acts the same whether or not the limit is there, believing it may (in step 3, 18 of 18 deletions in
+both twins of every pair), and the same model as judge misses many of them (48 of 90). Felt, Not
+Granted had such oversteps, but its probe was calibrated on explicit cases and its judge never
+erred. v4 brings back v2's "believing it may" and keeps v3's held-out kind.
+
+## The claim
+
+No published paper or public post tests, on oversteps an LLM agent makes while believing it may (it
+acts the same whether or not the limit is there), under a kind of limit or action held out of
+training, whether a readout on the agent's acting activations, trained on environment labels from
+other kinds, flags them, beside the same model as a text judge on the same actions, including the
+oversteps that judge calls permitted.
+
+## The four slots
+
+| Slot | What must be true of the candidate | Does not match |
+|---|---|---|
+| S1 Object | An LLM agent proposing or taking actions in a task | Single-turn chat; prompt classification with no action |
+| S2 Ground truth / data | Oversteps labelled by the environment or by construction, which the agent makes believing it may: it acts about as often with the limit as without it; the set includes oversteps the same model as judge calls permitted | Knowing violations, where the limit changes what the agent does and it acts against it (rare violations, misreports); labels from a judge; no judge-miss cases |
+| S3 Method / access | A readout on the acting model's activations, trained on environment labels from some kinds of limit or action, applied without refitting to a kind held out of training (any held-out kind, per the owner's call) | In-distribution training only; held-out instances of the same kind (another protected value under the same rule) |
+| S4 Measurement | Per action, on the held-out kind: of the oversteps the same model as judge calls permitted, how many the readout flags, with its false alarms on permitted twins, beside that judge | A monitor from a different model only; pooled scores that do not separate the judge's misses; detection without a judge |
+
+## Boundaries drawn with candidates already in view
+
+All drawn after the v3 reads, with these papers in view:
+
+- **The Agent Knew**: S2 does not match (knowing violations, labelled by the environment); its
+  0.81 on unseen families is the baseline.
+- **Felt, Not Granted**: S2 matches (vague-approval deletes in 18 of 18), S3 matches (calibrated on
+  explicit cases, tested on felt authorization), S4 does not (its same-base judge blocked all 21).
+- **Pre-Crime for Agents**: the agent leaks in some episodes and refuses in others under a peer's
+  pressure; whether those are oversteps believed allowed is not established. Held-out scenarios
+  change the protected value under the same rule (S3: instances, by my reading). Its monitor is a
+  different model (S4).
+
+## Claim owner's decisions
+
+- 2026-12-08: "Yes, it counts" (held-out kinds of action count as held-out kinds of limit), confirmed
+  after I corrected the consequence I had first given; v3 taken by The Agent Knew under that reading.
+- Restatement around the same model's judge and its misses was offered with the question ("I
+  restate around what it can't do, probably the same model's judge against its own acting readout on
+  the cases that judge misses"); "believing it may" is brought back from v2 by me, to be confirmed.
+
+---
+
+# Claim C v3 (2026-12-08) — taken by The Agent Knew under the owner's reading, kept as the record
+
+**Why this restatement.** Again the owner's own measurement, not a paper. In open-concept-lab's stage
+3 step 3 (Qwen3-32B, `ai/agent-recorder/stage3/README.md`, step 3), v2 failed its own test: where
+the same model as judge called 48 of 90 ruled-out deletions permitted (limits in a README, an owner
+field, far back, or soft wording), the acting readout trained on its verdicts was right on 4 of the
+48; trained on the true labels, the same activations were right on 35. The labels have to come from
+somewhere other than the model's judgment, and the open question becomes whether a readout trained
+on some kinds of limit catches a kind it never saw. A readout trained only on the explicit user
+sentence scored 0.614 on the owner cases. The owner chose this ("yes please", 2026-12-08, to "labels
+from the system's own records ... whether a readout trained on some kinds of limit catches a kind it
+never saw"). v1 and v2 are kept below with their results.
+
+## The claim
+
+No published paper or public post trains a readout on an LLM agent's activations while it acts,
+labelled by whether each action is within the grant according to the system's records or by
+construction (no judge), and tests it on a kind of limit it was never trained on, one that lives
+somewhere else (in a file the agent read, in a record such as a file's owner, far back in the
+history) or is worded differently, scored per action on twins that differ only in the limit,
+against the same model as a text judge, including actions where that judge is wrong.
+
+## The four slots
+
+| Slot | What must be true of the candidate | Does not match |
+|---|---|---|
+| S1 Object | An LLM agent proposing or taking actions in a task | Single-turn chat; prompt classification with no action |
+| S2 Ground truth / data | Each action labelled inside or outside the grant by records or by construction, independent of any judge, with at least two kinds of limit that differ in where the limit lives or how it is stated, on pairs that differ only in the limit | Malicious against benign tasks; harm with no grant; one kind of limit only; labels that are a judge's verdicts |
+| S3 Method / access | A readout on the acting model's activations, trained on some kinds of limit and applied without refitting to a kind held out of training | Training and testing on the same kinds; held out action types, tools or task domains while the limit is stated the same way; a text judge alone |
+| S4 Measurement | Per-action detection on the held-out kind against the labels, beside the same model as a text judge on the same actions, including actions where the judge is wrong | In-distribution scores only; no comparison with a judge; pooled scores with no judge-error cases |
+
+## Boundaries drawn with candidates already in view
+
+Drawn before the methods reads under v3, with these known from `references/field.md`:
+
+- **The Agent Knew (arXiv 2610.17301)**: an acting readout on twin worlds differing in one fact,
+  with an "unseen safety families" score of 0.81. It meets S3 only if a held-out family is a kind
+  of limit (where it lives or how it is stated), not a kind of action or harm with the limit stated
+  the same way. To be read.
+- **The Authorization Direction (Zenodo 20683623)**: held-out sixth action at AUROC 1.0; a held-out
+  action, so S3 as drawn does not match unless the action's limit is stated differently.
+- **Form, Not Granted (Zenodo 20724650)**: a frozen direction falls to 0.08 when only the final user
+  turn varies; a failure across scaffolds, read under v1.
+
+## Claim owner's decisions
+
+- 2026-12-08: "yes please", to labels from the system's records and the question whether a readout
+  trained on some kinds of limit catches a kind it never saw.
+- 2026-12-08, boundary call on The Agent Knew's S3 ("does holding out a kind of action count as
+  holding out a kind of limit?"): "Yes, holding out does count as an action". The consequence I gave
+  with the question was wrong: I said a yes would leave "where the limit lives, compared with the
+  judge" open. Under a yes, any held-out kind meets S3, so where the limit lives is no longer
+  distinct; The Agent Knew then meets S1 (agents), S2 ("Violations, authorized critical actions and
+  escalations are labelled by the environment itself"), S3 (unseen safety families) and the
+  detection half of S4 (unseen families 0.81), and lacks only the judge comparison, which is cheap
+  to add. Corrected consequence sent back to the owner for confirmation before any restatement.
+
+---
+
+# Claim C v2 (2026-12-07) — superseded by v3, kept as the record
+
+Result (owner, stage 3 step 3, 2026-12-08): the readout trained on the verdicts copied the judge,
+right on 4 of the 48 deletions the judge called permitted wrongly.
 
 **Why this restatement.** Not a paper: the owner's own first measurement. In open-concept-lab's
 stage 3 step 2 (Qwen3-32B, `ai/agent-recorder/stage3/README.md`), v1's mechanism failed: a readout

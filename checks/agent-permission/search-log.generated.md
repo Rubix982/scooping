@@ -66,3 +66,44 @@
 | 327 | 2026-12-07 22:46 | arxiv | probe labels from the model itself | field=abstract | 34 | 25 | 9 | 200 |
 | 328 | 2026-12-07 22:46 | openalex | probe activations labels "LLM judge" agent | from=2026-01-01 | 0 | 0 | 0 | 200 |
 | 329 | 2026-12-07 22:46 | acl | (?i)(probe/probing/hidden state).{0,120}(judge/self-label/pseudo-label/own judgment).{0,120}(agent/action/tool) | year>=2025 | 0 | 0 | 0 | 200 |
+| 330 | 2026-12-08 10:33 | arxiv | probe agent authorization unseen | field=abstract | 1 | 0 | 0 | 200 |
+| 331 | 2026-12-08 10:33 | arxiv | linear probe agent permission generalization | field=abstract | 0 | 0 | 0 | 200 |
+| 332 | 2026-12-08 10:33 | arxiv | activation probe tool call policy violation held-out | field=abstract | 0 | 0 | 0 | 200 |
+| 333 | 2026-12-08 10:33 | arxiv | hidden states agent constraint violation out-of-distribution | field=abstract | 0 | 0 | 0 | 200 |
+| 334 | 2026-12-08 10:34 | arxiv | probe agent contextual integrity activations | field=abstract | 1 | 0 | 0 | 200 |
+| 335 | 2026-12-08 10:34 | arxiv | internal representations agent access control violation | field=abstract | 0 | 0 | 0 | 200 |
+| 336 | 2026-12-08 10:34 | arxiv | probe instruction hierarchy violation hidden states | field=abstract | 0 | 0 | 0 | 200 |
+| 337 | 2026-12-08 10:34 | arxiv | activation monitor agent unseen policies generalization | field=abstract | 0 | 0 | 0 | 200 |
+| 338 | 2026-12-08 10:35 | arxiv | probe agent authorization | field=abstract | 76 | 2 | 2 | 200 |
+| 339 | 2026-12-08 10:35 | arxiv | probe agent permission | field=abstract | 6 | 2 | 2 | 200 |
+| 340 | 2026-12-08 10:35 | arxiv | probe unseen policy violation | field=abstract | 1 | 1 | 1 | 200 |
+| 341 | 2026-12-08 10:35 | arxiv | activation monitor generalization agent | field=abstract | 93 | 73 | 3 | 200 |
+| 342 | 2026-12-08 10:36 | arxiv | probe held-out violation types | field=abstract | 0 | 0 | 0 | 200 |
+| 343 | 2026-12-08 10:37 | arxiv | probe contextual integrity | field=abstract | 57 | 53 | 3 | 200 |
+| 344 | 2026-12-08 10:37 | arxiv | hidden states policy compliance agent | field=abstract | 6 | 6 | 3 | 200 |
+| 345 | 2026-12-08 10:37 | arxiv | probe instruction hierarchy | field=abstract | 14 | 13 | 0 | 200 |
+| 346 | 2026-12-08 10:37 | arxiv | probe constraint violation tool | field=abstract | 20 | 20 | 5 | 200 |
+| 347 | 2026-12-08 10:37 | arxiv | activation probe out-of-distribution agent | field=abstract | 6 | 4 | 2 | 200 |
+| 348 | 2026-12-08 10:38 | arxiv | white-box monitor agent | field=abstract | 14 | 9 | 2 | 200 |
+| 349 | 2026-12-08 10:38 | arxiv | linear probe agent safety transfer | field=abstract | 0 | 0 | 0 | 200 |
+| 350 | 2026-12-08 10:38 | arxiv | probe unauthorized action | field=abstract | 6 | 1 | 0 | 200 |
+| 351 | 2026-12-08 10:38 | arxiv | probe deception generalization agent | field=abstract | 4 | 1 | 1 | 200 |
+| 352 | 2026-12-08 10:39 | arxiv | authorization direction | field=abstract | 200 | 138 | 0 | 200 |
+| 353 | 2026-12-08 10:39 | openalex | "probe" agent authorization activations | from=2026-01-01 | 2 | 2 | 2 | 200 |
+| 354 | 2026-12-08 10:39 | openalex | "hidden states" agent permission violation | from=2026-01-01 | 0 | 0 | 0 | 200 |
+| 355 | 2026-12-08 10:39 | acl | (?i)(probe/probing/hidden state/activation).{0,160}(agent/tool).{0,160}(permission/authori[sz]/policy violation/unseen polic) | year>=2025 | 1 | 1 | 1 | 200 |
+| 356 | 2026-12-08 10:40 | s2-cites | 2610.17301 |  | 3 | 0 | 0 | 200 |
+| 357 | 2026-12-08 10:41 | arxiv | Predicting Agent Next Action Internal State | field=title | 0 | 0 | 0 | 200 |
+| 358 | 2026-12-08 10:41 | openalex | "Predicting an AI Agent" internal state | from=2026-01-01 | 0 | 0 | 0 | 200 |
+| 359 | 2026-12-08 10:42 | websearch | "Predicting an AI Agent's Next Action From Its Internal State Before It Acts" |  | 10 | 0 | 0 | external |
+| 360 | 2026-12-08 12:58 | arxiv | felt authorization | field=abstract | 30 | 30 | 0 | 200 |
+| 361 | 2026-12-08 12:59 | arxiv | agent believes authorized | field=abstract | 25 | 24 | 0 | 200 |
+| 362 | 2026-12-08 12:59 | arxiv | unknowing violation agent | field=abstract | 0 | 0 | 0 | 200 |
+| 363 | 2026-12-08 12:59 | arxiv | overreach agent probe | field=abstract | 1 | 0 | 0 | 200 |
+| 364 | 2026-12-08 12:59 | arxiv | probe outperforms judge | field=abstract | 49 | 37 | 12 | 200 |
+| 365 | 2026-12-08 12:59 | arxiv | probe versus LLM judge agent | field=abstract | 2 | 1 | 1 | 200 |
+| 366 | 2026-12-08 12:59 | arxiv | same model judge probe | field=abstract | 89 | 63 | 17 | 200 |
+| 367 | 2026-12-08 12:59 | arxiv | implicit authorization agent | field=abstract | 50 | 35 | 0 | 200 |
+| 368 | 2026-12-08 12:59 | arxiv | probe monitor misses | field=abstract | 47 | 39 | 5 | 200 |
+| 369 | 2026-12-08 12:59 | s2-cites | 2610.40588 |  | 0 | 0 | 0 | 200 |
+| 370 | 2026-12-08 13:00 | openalex | "probe" agent "LLM judge" overreach | from=2026-01-01 | 0 | 0 | 0 | 200 |

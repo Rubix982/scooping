@@ -280,4 +280,28 @@ Read 2026-12-07 in `agent-fix` (a literature read; extraction in `checks/agent-f
   stated-policy scenarios without per-action scoring). First measurement, open-concept-lab
   stage 3 step 2, Qwen3-32B: the transfer failed (AUROC 0.451 on twins), an acting-trained
   readout scored 1.000. Restated as claim v2: an acting readout trained on the same model's
-  verdicts as judge, scored where the judge errs (0 of 7 on a quick check, 2026-12-07).
+  verdicts as judge, scored where the judge errs (0 of 7 on a quick check, 2026-12-07). First
+  measurement of v2, stage 3 step 3, Qwen3-32B (2026-12-08): where the limit sat in a README, an
+  owner field, 2,300 tokens back or soft wording, the same model as judge called 48 of 90 ruled-out
+  deletions permitted; the readout trained on its verdicts was right on 4 of those 48 (it copies the
+  judge), one trained on true labels on 35. Anyone re-checking v2 should know it has failed its own
+  test once.
+- An acting readout trained on permission labels from the system's records for some kinds of limit,
+  scored on a kind it never saw (a limit in a file read, a record such as a file's owner, far back,
+  other words), against the same model as text judge including its errors (agent-permission claim
+  v3, 0 of 9 on a quick check, 2026-12-08). Held out elsewhere: kinds of action (The Agent Knew's
+  unseen safety families, "most families transfer with a small loss"; The Authorization Direction's
+  sixth action, 1.00), the origin of the instruction (injected to model-origin, 0.89), the wording of
+  the grant (Form, Not Granted: a selected feature at 0.50 on a disjoint paraphrase family). None
+  holds out where the limit lives. Owner's first sign, stage 3 step 3: trained on the explicit
+  sentence only, 0.614 on owner-field limits.
+  Under the owner's call that a held-out kind of action counts (2026-12-08), The Agent Knew takes
+  this (unseen families 0.81, environment labels), lacking only a cheap judge comparison.
+- Narrowed (agent-permission claim v4, 0 of 8 on a quick check, 2026-12-08): the same readout on
+  oversteps the agent makes believing it may, acting about as often with the limit as without it,
+  including those the same model as judge calls permitted. The Agent Knew's violations are knowing
+  (2-13% of episodes after the decisive fact, often misreported); Felt, Not Granted has believed
+  oversteps but a judge that never erred.
+  First measurement of v4, stage 3 step 4 (Qwen3-32B, file sandbox, six kinds of limit, leave one
+  kind out): 16 of the 48 judge misses flagged, 18 false alarms on 90, all on lifted limits; AUROC
+  per held-out kind 0.546 (lifted) to 1.000 (reworded), owner field 0.648. A no on its own test.
