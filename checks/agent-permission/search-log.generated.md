@@ -53,3 +53,16 @@
 | 205 | 2026-12-07 19:32 | arxiv | permission representation agent probe | field=abstract | 0 | 0 | 0 | 200 |
 | 206 | 2026-12-07 19:33 | s2-cites | 2609.35870 |  | 2 | 1 | 1 | 200 |
 | 207 | 2026-12-07 19:33 | s2-cites | 2611.39420 |  | 0 | 0 | 0 | 200 |
+| 317 | 2026-12-07 22:44 | arxiv | probe trained on judge labels | field=abstract | 43 | 39 | 36 | 200 |
+| 318 | 2026-12-07 22:45 | arxiv | self-labeled probes | field=abstract | 200 | 183 | 29 | 200 |
+| 319 | 2026-12-07 22:45 | arxiv | distill judge into probe | field=abstract | 17 | 8 | 8 | 200 |
+| 320 | 2026-12-07 22:45 | arxiv | pseudo-labels probe activations | field=abstract | 4 | 2 | 1 | 200 |
+| 321 | 2026-12-07 22:45 | arxiv | probe trained with LLM labels agent | field=abstract | 20 | 12 | 2 | 200 |
+| 322 | 2026-12-07 22:45 | arxiv | model's own judgments as labels probe | field=abstract | 4 | 3 | 0 | 200 |
+| 323 | 2026-12-07 22:45 | arxiv | weak supervision linear probe safety | field=abstract | 1 | 1 | 0 | 200 |
+| 324 | 2026-12-07 22:45 | arxiv | self-report labels probe | field=abstract | 18 | 1 | 0 | 200 |
+| 325 | 2026-12-07 22:45 | arxiv | label-free probe monitor | field=abstract | 28 | 21 | 8 | 200 |
+| 326 | 2026-12-07 22:46 | arxiv | introspection probe agent | field=abstract | 6 | 6 | 6 | 200 |
+| 327 | 2026-12-07 22:46 | arxiv | probe labels from the model itself | field=abstract | 34 | 25 | 9 | 200 |
+| 328 | 2026-12-07 22:46 | openalex | probe activations labels "LLM judge" agent | from=2026-01-01 | 0 | 0 | 0 | 200 |
+| 329 | 2026-12-07 22:46 | acl | (?i)(probe/probing/hidden state).{0,120}(judge/self-label/pseudo-label/own judgment).{0,120}(agent/action/tool) | year>=2025 | 0 | 0 | 0 | 200 |

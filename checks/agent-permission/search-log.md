@@ -31,3 +31,11 @@ triaged by title; the plausible ones were judged. 8 verdicts: 4 overlaps, 4 diff
 Not reached (quick check): people (authors of Says Block, Still Acts and Felt, Not Granted
 not swept), OpenReview, Google Scholar, blogs and forums; the probing-for-deception line
 (probes trained in one context and applied in another) was not searched under that name.
+
+## Quick check of claim v2 (2026-12-07)
+
+Queries 317–329: arXiv on probes trained on judge labels, self-labelled and label-free probes,
+distilling a judge into a probe, pseudo-labels, introspection probes on agents; OpenAlex (one, no
+hits); the ACL Anthology (one regex, no hits). 7 verdicts under v2, all overlaps.
+
+Not reached (quick check): people, OpenReview, Google Scholar, blogs and forums.

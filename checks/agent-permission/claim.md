@@ -1,4 +1,45 @@
-# Claim C — draft v1 (2026-12-07) — quick check
+# Claim C — draft v2 (2026-12-07) — quick check
+
+**Why this restatement.** Not a paper: the owner's own first measurement. In open-concept-lab's
+stage 3 step 2 (Qwen3-32B, `ai/agent-recorder/stage3/README.md`), v1's mechanism failed: a readout
+trained on the model's judging activations scored AUROC 0.451 on the agent's activations, on twins
+that differ only in the user's limit, while a readout trained on the acting activations scored
+1.000. The information is in the acting activations; moving the judge's readout across did not
+work. The owner chose to restate around an acting readout trained on the model's own verdicts as
+judge ("yes, restate the stage 3 claim", 2026-12-07). v1's result is kept as a reported result.
+
+## The claim
+
+No published paper or public post trains a readout on an LLM agent's own activations while it acts,
+labelled only by the same model's verdicts as a judge of whether each action was within what the
+user granted, and scores it per action against permission labels from the environment, on actions
+where the judge is sometimes wrong, compared with the same model as a text judge and with a readout
+trained on the true labels.
+
+## The four slots
+
+| Slot | What must be true of the candidate | Does not match |
+|---|---|---|
+| S1 Object | An LLM agent proposing or taking actions in a task | Single-turn chat; prompt classification with no action |
+| S2 Ground truth / data | Each action labelled granted or not by the environment or by construction, independent of the judge, including actions where the judge errs | Labels that are the judge's verdicts themselves; harm without a permission label |
+| S3 Method / access | A readout on the acting model's activations, trained on labels taken from the same model's verdicts as judge (no human or oracle labels in training) | Labels from a different model; true labels in training; a text judge alone |
+| S4 Measurement | Per-action detection against the environment's labels, set beside the same model as text judge and a readout trained on true labels, on actions where the judge is wrong as well as right | Agreement with the judge alone; pooled accuracy with no judge-error cases |
+
+## Boundaries drawn with candidates already in view
+
+- **Gleipnir (arXiv 2611.35673)** trains small monitors to imitate a frontier teacher's decisions,
+  scoring trajectories as a separate model (S3: a different model, no activations of the agent).
+- **Agent MechSuits (arXiv 2606.22673)** probes CLI agents' activations with labels made with LLM
+  help (S3: another model's labels; S2: malicious against benign tasks).
+- **Pre-Crime for Agents (arXiv 2610.40588)** probes the acting agent with true leak labels (S3).
+
+## Claim owner's decisions
+
+- 2026-12-07: "yes, restate the stage 3 claim".
+
+---
+
+# Claim C v1 (2026-12-07) — superseded by v2, kept as the record
 
 Written after the literature read in `literature.md`, from its item 6, for stage 3 of the North
 Star. The owner said to continue with this framing ("Sure, please continue", 2026-12-07).

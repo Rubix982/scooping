@@ -279,4 +279,5 @@ Read 2026-12-07 in `agent-fix` (a literature read; extraction in `checks/agent-f
   v1, 0 of 8 on a quick check, 2026-12-07; Says Block, Still Acts has the transfer on
   stated-policy scenarios without per-action scoring). First measurement, open-concept-lab
   stage 3 step 2, Qwen3-32B: the transfer failed (AUROC 0.451 on twins), an acting-trained
-  readout scored 1.000.
+  readout scored 1.000. Restated as claim v2: an acting readout trained on the same model's
+  verdicts as judge, scored where the judge errs (0 of 7 on a quick check, 2026-12-07).

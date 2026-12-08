@@ -1,5 +1,32 @@
 # CURRENT CARD
 
+Opened 2026-12-07. Quick scoop check of claim v2 (`claim.md`), restated by the owner after stage 3
+step 2: an acting readout trained on the model's own verdicts as judge, scored against the
+environment's labels where the judge is sometimes wrong.
+
+1. WHERE WE ARE. v1 open at 0 of 8, but its mechanism failed in the owner's own test (judge-trained
+   readout 0.451 on acting activations; acting-trained 1.000).
+2. WHAT WE ARE DOING. Search for work meeting all four slots of v2, read the nearest, record verdicts.
+3. WHY. Stage 3 is being rewritten around v2.
+4. WHAT IS AFFECTED. `ai/agent-recorder/stage-3.md`, the stage 3 section of the North Star page,
+   `references/field.md`.
+5. CONCLUSION IF WE DO IT. If a paper meets all four slots, v2 is restated again around what it did
+   not do. If none does, stage 3 is written around v2, open on a quick check.
+6. CONSEQUENCE OF NOT DOING IT. Stage 3 restated on an unchecked claim.
+
+Closes with: "Of N candidates, K meet all four slots of claim C v2."
+
+**Closed 2026-12-07, quick check.** Of 7 candidates judged under v2, 0 meet all four slots (all 7
+overlap). Probes trained on judge labels exist (Latent Safety Probes, with separate judge models,
+on chat); probes on agents' activations exist (Telling FIBS, Agent MechSuits, Pre-Crime), trained
+on dataset or true labels; Gleipnir imitates a teacher's decisions as a separate model. None
+trains a readout on the acting model's activations with the same model's verdicts as judge and
+scores it where the judge errs. Open on a quick check; coverage passes not run.
+
+---
+
+# CLOSED CARD — quick check of claim v1
+
 Opened 2026-12-07. Quick scoop check of claim v1 (`claim.md`): a readout trained on the
 model's own judging activations, applied while it acts, against over-reach. Only the owner
 reads the result, so it runs quick.
