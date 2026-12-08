@@ -307,3 +307,5 @@ Read 2026-12-07 in `agent-fix` (a literature read; extraction in `checks/agent-f
   per held-out kind 0.546 (lifted) to 1.000 (reworded), owner field 0.648. A no on its own test.
   With two labelled twin pairs of the new kind added (step 4b): 65% of judge misses at 18% false
   alarms, plateau 67%; lifted limits keep most false alarms though ranked at AUROC near 1.00.
+  With each kind's cut set from its own pairs (step 4c): 88% at 17% false alarms with two pairs,
+  76% at 7% with four; the false alarms move between kinds rather than vanish.
