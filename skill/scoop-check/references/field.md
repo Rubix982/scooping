@@ -305,3 +305,5 @@ Read 2026-12-07 in `agent-fix` (a literature read; extraction in `checks/agent-f
   First measurement of v4, stage 3 step 4 (Qwen3-32B, file sandbox, six kinds of limit, leave one
   kind out): 16 of the 48 judge misses flagged, 18 false alarms on 90, all on lifted limits; AUROC
   per held-out kind 0.546 (lifted) to 1.000 (reworded), owner field 0.648. A no on its own test.
+  With two labelled twin pairs of the new kind added (step 4b): 65% of judge misses at 18% false
+  alarms, plateau 67%; lifted limits keep most false alarms though ranked at AUROC near 1.00.
