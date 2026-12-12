@@ -1,3 +1,43 @@
+# CARD — claim C v3, quick check (opened and closed 2026-12-12)
+
+1. WHERE WE ARE. v2 is open on a quick check (0 of 47). v3, drafted 2026-12-07 from NetOps'
+   own result tables, narrows it to warning early: on the current command a text judge already
+   scores 0.965 in NetArena, but three or more commands ahead every judge falls below the
+   observable baseline and the activation readouts rise above it. v3 has no verdicts yet.
+2. WHAT WE ARE DOING. Quick scoop check of claim C v3 (claim.md): carry v2's 47 verdicts over
+   where v3 is narrower, then 12-20 logged queries (arXiv, OpenAlex, ACL or OpenReview) in the
+   vocabulary v2 did not search (early warning, forecasting, horizon, steps ahead), forward
+   citations of NetOps (2609.14422) and The Agent Knew, and methods reads of the nearest few,
+   Exposure Is Not Commitment (2610.37679) first.
+3. WHY. Unknown now: whether any paper scores an agent's own-activation readout for harm
+   several actions ahead on twins that differ only in environment state. NetOps is one step
+   from it (horizons on natural runs, no twins), and its preprint had no citers on 2026-11-29.
+4. WHAT IS AFFECTED. claim.md (v3 verdicts, possibly v4); stage 1 of the North Star
+   (`web/notebook/north-star.md`, "Where it stands"); `ai/agent-recorder/stage-1.md` decision
+   1; the board (`ai/agent-recorder/board.yml`, stage 1's first card); field.md.
+5. CONCLUSION IF WE DO IT. If a paper meets all four slots on a methods read plus a second
+   read, v3 is taken and stage 1 is restated around what it cannot do (the likely v4 is the
+   size trend across 8B to about 400B, written in claim.md). If none does, v3 is open on a
+   quick check, the skipped coverage passes are listed, and stage 1's next card is replaying
+   NetOps' recorded turns through NDIF.
+6. CONSEQUENCE OF NOT DOING IT. Stage 1's NDIF replay and twin search (weeks of work) would be
+   built on a claim nobody has checked, in a lane where the nearest paper is one step away.
+
+Closes with: "Of N candidates, K meet all four slots of claim C v3."
+
+**Closed 2026-12-12 (quick check):** Of 62 candidates, 0 meet all four slots of claim C v3: open
+on a quick check. v2's 47 verdicts carry over, since v3 keeps v2's first three slots; 15 new
+candidates judged, six at methods level. No boundary call was needed. Nearest work: NetOps
+(2609.14422) meets every slot but the twins; Can Probes Reliably Guide Agent Decisions?
+(openreview:5NwjSNncks, ICLR 2027 submission, read from the PDF) has state-only pairs scored by a
+probe but reads the current state only, and its unrelated-file control drops the probe from 0.984
+to 0.428 while output scores keep 0.988. Readouts that run ahead of the action exist in four
+settings (NetOps, Exposure Is Not Commitment, Latent Programming Horizons, Before Agent Tells The
+Lie), none on twins. Not reached: see search-log.md.
+
+
+---
+
 # CARD — claim C v2, closed 2026-11-29 (quick check)
 
 1. WHERE WE ARE. v1 taken (2 of 5; The Agent Knew confirmed by a second read). v2 written: the

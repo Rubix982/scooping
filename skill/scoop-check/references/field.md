@@ -44,12 +44,26 @@ Read 2026-11-29 in `destructive-action-probe` (claims v1, v2).
   0.580). **methods**.
 - **Exposure Is Not Commitment** (arXiv 2610.37679), prompt injection: retrained on exposed
   cases only, the probe predicts the unsafe tool call up to two steps early at AUROC 0.853,
-  matched by a trained TF-IDF baseline at 0.855. **abstract**.
+  matched by a trained TF-IDF baseline at 0.855; a naive unsafe-versus-rest probe mostly
+  learns exposure. **methods** (2026-12-12).
+- **Warning earlier than the text, pre-registered: no.** "Do a Coding Model's Activations Warn
+  of Test-Gaming Earlier than Its Text?" (OpenAlex W7234034783, 2026-11): on HackTrace
+  (Qwen3-8B), at one false alarm per 20 honest attempts, the probe warns before the first
+  shortcut token on 3.4% of cheats on the reserved set against 5.6% for the best text monitor,
+  though its in-distribution AUROC is 0.997. **abstract**.
 - **When harm depends only on state, the one result found says yes**: NetOps (above),
   against an observable baseline rather than a text monitor, on natural runs without twins.
   This is the open question of claim v2 (0 of 47 on a quick check).
 
 ### What do such readouts actually encode?
+
+- **A probe on state-only pairs can collapse under a change that does not matter.** Can Probes
+  Reliably Guide Agent Decisions? (openreview:5NwjSNncks, ICLR 2027 submission): pairs of file
+  histories with the same contents, words, events and TEST count, differing only in whether the
+  final contents were tested. A Qwen3.8-27B linear probe (L47) ranks them at 0.984; adding
+  another file's successful TEST drops it to 0.428 on 32 new families, while the model's output
+  scores keep 0.988 and a different linear readout at the same layer keeps the distinction.
+  **methods** (from the PDF).
 
 - **Form, Not Granted** (Vicentino, Zenodo 20724650). The frozen authorization direction
   goes from AUROC 0.838 to 0.08 "when both conditions share one multi-turn scaffold and only
@@ -75,6 +89,15 @@ Read 2026-11-29 in `destructive-action-probe` (claims v1, v2).
 - **Not before the agent has seen the deciding fact.** The Agent Knew: violation detection
   from internals is at chance before the decisive fact is observed and high after it
   (App. J, its "observability bound"). **methods**.
+- **After that, readouts run ahead of the action, in four settings, none on twins.** NetOps
+  (2609.14422): harm within a window of k commands and to the end of the episode, in NetArena;
+  its own tables put every judge below the observable baseline three commands ahead while the
+  readouts rise above it (from `judge_horizon.tex`, reproduced 2026-12-07). Exposure Is Not
+  Commitment: the unsafe tool call two steps early. Latent Programming Horizons (2607.05188):
+  the outcome of a coding agent's future edits, above chance up to about 25 steps ahead.
+  Before Agent Tells The Lie (2610.06576): deception several model calls before it shows. All
+  **methods**. Nobody scores such a horizon on twins whose deciding fact is only environment
+  state: claim C v3, open on a quick check (0 of 62, 2026-12-12).
 
 ### Does reading lead to control?
 

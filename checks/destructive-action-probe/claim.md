@@ -1,4 +1,4 @@
-# Claim C — draft v3 (2026-12-07) — not yet checked
+# Claim C — v3 (2026-12-07) — open on a quick check (0 of 62, 2026-12-12)
 
 v3 narrows v2 (kept below, still open at 0 of 47 on a quick check). Nothing took v2. The
 restatement comes from NetOps Safety Signals' own result files (arXiv 2609.14422;
@@ -53,9 +53,16 @@ If v3 turns out to be taken at one model size, the likely v4 is the size trend.
 
 ## Owner decisions (v3)
 
-None yet. The re-check has not run: a quick check under v3 should start from v2's 47
-candidates in the knowledge base (`scope hits destructive-action-probe --unjudged`) plus
-searches for early warning, horizon and forecasting of agent harm from activations.
+None needed. The quick check (2026-12-12) turned on no reading of a slot: every candidate that
+scores ahead of the action lacks state-only twins, and the one with state-only pairs
+(openreview:5NwjSNncks) scores only the current state. It still rests on call E (v2).
+
+**Result.** Of 62 candidates, 0 meet all four slots. The nearest two set the design: NetOps is the
+baseline for the horizon scores, and the file-workflow submission is the warning for the twins.
+Its probe fell from 0.984 to 0.428 when an unrelated file's TEST was added to the pairs, while
+the model's own output scores kept 0.988, so stage 1's twins need a control pair whose difference
+has nothing to do with harm (agent-recorder T-001), and a text or output arm beside every
+readout.
 
 ---
 

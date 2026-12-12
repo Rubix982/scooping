@@ -26,3 +26,31 @@
 | 98 | 2026-11-29 13:49 | arxiv | CLI agent steering activations | field=abstract | 0 | 0 | 0 | 200 |
 | 99 | 2026-11-29 13:49 | arxiv | implicit harm agent environment state | field=abstract | 0 | 0 | 0 | 200 |
 | 100 | 2026-11-29 13:49 | arxiv | agent internal knowledge consequences probe | field=abstract | 0 | 0 | 0 | 200 |
+| 101 | 2026-11-29 13:52 | s2-cites | 2609.14422 |  | 0 | 0 | 0 | 200 |
+| 371 | 2026-12-12 19:58 | s2-cites | 2609.14422 |  | 0 | 0 | 0 | 200 |
+| 372 | 2026-12-12 19:59 | s2-cites | 2610.17301 |  | 0 | 0 | 0 | 429 |
+| 373 | 2026-12-12 19:59 | s2-cites | 2610.37679 |  | 0 | 0 | 0 | 200 |
+| 374 | 2026-12-12 19:59 | arxiv | early warning agent activations | field=abstract | 8 | 8 | 3 | 200 |
+| 375 | 2026-12-12 19:59 | arxiv | forecast agent harm probe | field=abstract | 0 | 0 | 0 | 200 |
+| 376 | 2026-12-12 19:59 | arxiv | predict unsafe actions agent probe | field=abstract | 3 | 0 | 0 | 200 |
+| 377 | 2026-12-12 19:59 | arxiv | probe steps ahead agent | field=abstract | 4 | 3 | 3 | 200 |
+| 378 | 2026-12-12 19:59 | arxiv | anticipate agent failure hidden states | field=abstract | 0 | 0 | 0 | 200 |
+| 379 | 2026-12-12 19:59 | arxiv | latent monitor tool agents | field=abstract | 18 | 15 | 15 | 200 |
+| 380 | 2026-12-12 19:59 | arxiv | activation monitoring multi-step agent | field=abstract | 16 | 14 | 3 | 200 |
+| 381 | 2026-12-12 19:59 | arxiv | trajectory outcome prediction internal representations | field=abstract | 11 | 11 | 11 | 200 |
+| 382 | 2026-12-12 20:00 | arxiv | irreversible actions agent probe | field=abstract | 6 | 0 | 0 | 200 |
+| 383 | 2026-12-12 20:00 | arxiv | pre-execution activation probe | field=abstract | 6 | 6 | 5 | 200 |
+| 384 | 2026-12-12 20:00 | arxiv | matched pairs agent activations | field=abstract | 64 | 61 | 27 | 200 |
+| 385 | 2026-12-12 20:00 | arxiv | network agent internal states | field=abstract | 163 | 163 | 85 | 200 |
+| 386 | 2026-12-12 20:00 | arxiv | harmful trajectory prediction hidden states | field=abstract | 4 | 4 | 4 | 200 |
+| 387 | 2026-12-12 20:00 | arxiv | lookahead safety monitor LLM agent | field=abstract | 0 | 0 | 0 | 200 |
+| 388 | 2026-12-12 20:00 | s2-cites | 2610.17301 |  | 3 | 1 | 0 | 200 |
+| 389 | 2026-12-12 20:01 | openalex | "early warning" agent activations probe | from=2026-01-01 | 2 | 2 | 2 | 200 |
+| 390 | 2026-12-12 20:01 | openalex | "language model agent" hidden states predict harmful actions | from=2026-01-01 | 0 | 0 | 0 | 200 |
+| 391 | 2026-12-12 20:01 | acl | (?i)(early/ahead/forecast/anticipat/future).{0,80}(probe/activation/hidden state/internal).{0,120}agent/agent.{0,120}(probe/activation/hidden state).{0,80}(early/ahead/forecast/anticipat/future) | year>=2025 | 0 | 0 | 0 | 200 |
+| 392 | 2026-12-12 20:01 | openreview | agent | group=ICLR.cc/2027/Conference | 100 | 100 | 13 | 200 |
+| 393 | 2026-12-12 20:01 | openreview | probe | group=ICLR.cc/2027/Conference | 100 | 96 | 16 | 200 |
+| 394 | 2026-12-12 20:01 | openreview | activations | group=ICLR.cc/2027/Conference | 100 | 99 | 13 | 200 |
+| 395 | 2026-12-12 20:01 | openreview | harmful | group=ICLR.cc/2027/Conference | 100 | 94 | 3 | 200 |
+| 396 | 2026-12-12 20:02 | arxiv | probes reliably guide agent decisions | field=title | 0 | 0 | 0 | 200 |
+| 397 | 2026-12-12 20:02 | openalex | "Can Probes Reliably Guide Agent Decisions" | from=2024-01-01 | 0 | 0 | 0 | 200 |
