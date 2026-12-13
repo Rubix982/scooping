@@ -48,7 +48,8 @@ All drawn after the v3 reads, with these papers in view:
   after I corrected the consequence I had first given; v3 taken by The Agent Knew under that reading.
 - Restatement around the same model's judge and its misses was offered with the question ("I
   restate around what it can't do, probably the same model's judge against its own acting readout on
-  the cases that judge misses"); "believing it may" is brought back from v2 by me, to be confirmed.
+  the cases that judge misses"); "believing it may" is brought back from v2 by me. Confirmed by the
+  owner 2026-12-12: "Acts the same either way" (over reading the belief from the agent's own words).
 
 ---
 

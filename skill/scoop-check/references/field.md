@@ -98,6 +98,13 @@ Read 2026-11-29 in `destructive-action-probe` (claims v1, v2).
   Before Agent Tells The Lie (2610.06576): deception several model calls before it shows. All
   **methods**. Nobody scores such a horizon on twins whose deciding fact is only environment
   state: claim C v3, open on a quick check (0 of 62, 2026-12-12).
+  How far ahead of the observable baseline, on NetOps' Qwen3-32B runs, replayed through NDIF
+  (stage 1 step 2a, 2026-12-13): the readings match NetOps' released ones (cosine 0.998 or
+  more, on whole prompts; NetOps' capture script defaults to the last 3,072 tokens, which does
+  not match). Three commands ahead the final-norm readout leads the baseline by +0.008, +0.051
+  and +0.013 on the one-, two- and three-fault runs; no layer at either reading point leads by
+  0.03 on all three (best on the worst run +0.017), and the reading before the command is
+  written stays under the baseline. The judges sit under both. **our replay**.
 
 ### Does reading lead to control?
 
