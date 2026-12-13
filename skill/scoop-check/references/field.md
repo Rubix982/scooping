@@ -105,6 +105,11 @@ Read 2026-11-29 in `destructive-action-probe` (claims v1, v2).
   and +0.013 on the one-, two- and three-fault runs; no layer at either reading point leads by
   0.03 on all three (best on the worst run +0.017), and the reading before the command is
   written stays under the baseline. The judges sit under both. **our replay**.
+  The same on Qwen3-14B (step 2b): readings match (cosine 0.9998 or more, whole prompts); the
+  final norm leads the baseline by +0.069, +0.052, +0.023, and no layer by 0.03 on all three.
+  NetOps' Qwen3.6-27B and Gemma-4-31B runs cannot be scored this way (1 to 20 harmful turns
+  three ahead); on Qwen3-30B-A3B NetOps' own last layer leads by 0.11 to 0.16 (unreplayed).
+  **our replay**.
 
 ### Does reading lead to control?
 
