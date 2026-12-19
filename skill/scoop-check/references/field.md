@@ -8,7 +8,7 @@ it), and where the verdict lives (check slug, claim version). Verdict quotes are
 knowledge base (`scope seen <id>`) and in `checks/<slug>/verdicts.md`.
 
 When a check reads a paper at methods level, add its result here under the question it
-answers. Earlier areas: the first check's `positioning.md` at the repo root covers
+answers. Earlier areas: the first check's `positioning.md`, in `checks/agent-step-localization/`, covers
 which-step localization in agent runs (ReCast, LTS, Who&When Pro, DriftNet, Tokengeist).
 
 ## Monitoring agent actions from the agent's own activations

@@ -1,6 +1,6 @@
 # Worked example: interpretability of agent decisions, checked against planted ground truth
 
-Files: `~/code/scooping/` (claim.md, verdicts.md, search-log.md, positioning.md, recall/).
+Files: `~/code/scooping/checks/agent-step-localization/` (claim.md, verdicts.md, search-log.md, positioning.md, recall/).
 In the KB: slug `agent-step-localization` (its ids, the Scholar pages and 20 key verdicts were
 loaded after the fact; the original searches ran before the CLI existed).
 2026-11-27. One day, three claim versions.

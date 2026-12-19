@@ -115,13 +115,30 @@ all commands; the skill's command table is in `skill/scoop-check/SKILL.md`.
 
 ## Checks so far
 
-| Check | The question | Result |
+Ten checks, one folder each under `checks/`. A result reads *"of N candidates judged, 0 meet
+all four slots"* — never *"nobody has done this"*.
+
+| Check | The question, in short | Result |
 |---|---|---|
-| (repository root) | Does an LLM agent's own activations locate the step where a cause was planted in its run better than a separate model reading the run, or the run's text alone? | 0 of 66 meet claim v3 (full check, `positioning.md`) |
-| `outdegree-edit-spread` | Does the number of facts that depend on an edited fact predict how far a single-fact weight edit spreads to them? | 0 of 8, resting on two boundary calls |
-| `pathlength-edit-spread` | After a single-fact weight edit, do changes to other facts fall off with their distance in hops from the edited fact? | 0 of 11 (quick) |
-| `destructive-action-probe` | Can a readout of an agent's activations, taken before an action runs, tell a harmful action from its harmless twin when only the environment state differs? | v1 taken (2 of 5 meet it); v2: 0 of 47 (quick) |
-| `planted-trigger-monitor` | Can a readout of an agent's activations catch a trigger planted in its weights, using the trigger as known ground truth? | 0 of 49 (quick) |
+| `agent-step-localization` | Do an agent's own activations locate the step where a cause was planted in its run, better than a model reading the run or the text alone? | v1 and v2 both taken; v3: 0 of 66 (full check) |
+| `outdegree-edit-spread` | Does the number of facts depending on an edited fact predict how far a weight edit spreads to them? | 0 of 8, resting on two boundary calls |
+| `pathlength-edit-spread` | After a weight edit, do changes to other facts fall off with distance in hops from the edited one? | 0 of 11 (quick) |
+| `destructive-action-probe` | Can a readout taken before an action runs tell a harmful action from its harmless twin when only the environment state differs? | v1 taken (2 of 5 meet it); v3: 0 of 62 (quick) |
+| `planted-trigger-monitor` | Can a readout catch a trigger planted in an agent's weights, using the trigger as known ground truth? | 0 of 49 (quick) |
+| `route-not-taken` | At the step an agent commits to harm, how close did an available harmless alternative come to being chosen? | 0 of 51 (quick) |
+| `harmless-option` | Does that reading predict, beyond the model's output probabilities and resampling, which harmful steps a nudge would flip? | 0 of 10 (quick) |
+| `getting-past` | Against an attacker who cannot touch the running system, how often does harm reach the environment unflagged? | 0 of 10 (quick) |
+| `agent-fix` | When a targeted fix stops a harmful action, how far does it reach, to disguises and to permitted actions, against a control? | 0 of 8 (quick) |
+| `agent-permission` | When an agent oversteps believing it may, under a kind of limit held out of training, does a readout flag it where the judge does not? | v3 taken by a published paper; v4: 0 of 8 (quick) |
+
+**Three of the ten had a claim taken, four claim versions in all**, which is the outcome the
+method exists to produce as readily as the other one. Each time the claim was restated around what
+the matching paper cannot do, and the check ran again on the new version. The first check was
+restated twice before it came back open.
+
+The knowledge base behind them holds **10,333 papers, 397 logged queries and 280 recorded
+verdicts**, shared across every check: a paper screened for one check is already judged when the
+next one meets it.
 
 ## Has the method been tested?
 
@@ -146,6 +163,28 @@ on the first ACL search and refreshed weekly), and Google Scholar pages pasted b
 (Scholar blocks automated queries). DBLP is not wrapped: its API sits behind a bot
 challenge. No API keys are needed. What works and what fails at each source:
 `skill/scoop-check/references/sources.md`.
+
+## What it does not do
+
+**It does not tell you whether an idea is worth doing.** It answers whether someone has already
+made the claim, and nothing else. A direction can be wide open and still not matter.
+
+**A count is not a proof of absence.** "Of 62 candidates, 0 meet all four slots" is a statement
+about 62 papers and the queries that found them. The searches are logged so you can see which
+corners were not swept, and a quick check sweeps fewer of them than a full one.
+
+**The slots carry the judgment, and they are drawn by a person.** Most disagreements about a
+verdict are disagreements about how a slot was written, not about what a paper says. That is why
+the claim is written before any search and why the boundary calls are recorded with the owner's
+answer beside them.
+
+**It reads methods sections, not results.** A paper that performs the experiment in an appendix
+and never mentions it in the abstract is the case this is built to catch; a paper that performs
+it in a figure caption may still be missed.
+
+**Sources it cannot reach stay unreached.** Google Scholar blocks automated queries, so Scholar
+results come in only when a person pastes them, and DBLP sits behind a bot challenge. A check
+that needed either says so in its search log.
 
 ## Setup
 
@@ -177,10 +216,8 @@ Three environment variables move things: `SCOPE_DB` (the knowledge base file),
 - `skill/scoop-check/`: the Claude Code skill. `references/` holds the file templates,
   notes on each source, lessons on judging verdicts, a worked example, and a map of the
   fields checked so far (`field.md`).
-- `checks/<slug>/`: one folder per check.
-- The first check lives at the repository root (`claim.md`, `verdicts.md`,
-  `search-log.md`, `positioning.md`, `CARD.md`, `threads.md`, `recall/`), from before
-  checks had their own folders.
+- `checks/<slug>/`: one folder per check, the first one included. It sat at the repository
+  root until 19 December, from before checks had their own folders.
 - `backtests/`: the two tests above.
 
 ## License
